@@ -1,0 +1,27 @@
+{
+  "name": "books-app-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal literary library application",
+  "scripts": {
+    "dev": "pnpm run --filter './apps/*' dev --parallel",
+    "dev:web": "pnpm run --filter web dev",
+    "dev:api": "pnpm run --filter api dev",
+    "build": "pnpm run --filter './apps/*' build",
+    "test": "pnpm run --filter './apps/*' test",
+    "test:api": "pnpm run --filter api test",
+    "test:web": "pnpm run --filter web test",
+    "db:init": "pnpm run --filter api db:init",
+    "db:indexes": "pnpm run --filter api db:indexes",
+    "import:catalogue": "pnpm run --filter api import:catalogue",
+    "lint": "pnpm run --filter './apps/*' lint"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
