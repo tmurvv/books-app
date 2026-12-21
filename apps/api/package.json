@@ -5,15 +5,23 @@
   "description": "Books App backend API",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "node --watch src/server.ts",
+    "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "test": "vitest",
-    "db:init": "node src/scripts/init-db.ts",
-    "db:indexes": "node src/scripts/init-indexes.ts",
-    "import:catalogue": "node src/scripts/import-catalogue.ts",
+    "db:init": "tsx src/scripts/init-db.ts",
+    "db:indexes": "tsx src/scripts/init-indexes.ts",
+    "import:authors": "tsx src/scripts/import-authors.ts",
+    "import:books": "tsx src/scripts/import-books.ts",
+    "import:categories": "tsx src/scripts/import-categories.ts",
+    "import:catalogue": "tsx src/scripts/import-catalogue.ts",
+    "import:tags": "tsx src/scripts/import-tags.ts",
     "start": "node dist/server.js"
   },
-  "keywords": ["books", "literary", "library"],
+  "keywords": [
+    "books",
+    "literary",
+    "library"
+  ],
   "dependencies": {
     "@books-app/shared": "workspace:*",
     "dotenv": "^16.3.1",
@@ -23,6 +31,7 @@
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^20.11.0",
+    "tsx": "^4.20.6",
     "typescript": "^5.3.3",
     "vitest": "^1.1.3"
   }

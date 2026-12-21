@@ -1,31 +1,27 @@
 import express from 'express';
 import { connectDatabase, closeDatabase } from './database/connection.js';
 import { initializeCollections } from './database/collections.js';
+import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
+import { catalogueRouter } from './routes/catalogue-routes.js';
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 6050;
 
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Error handling middleware
-app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
-  console.error('Error:', err);
-  res.status(err.status || 500).json({
-    error: err.message || 'Internal server error',
-  });
-});
 
 // Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Routes (placeholder)
 app.get('/api', (req, res) => {
   res.json({ message: 'Books App API' });
 });
+app.use('/api', catalogueRouter);
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 const startServer = async () => {
   try {

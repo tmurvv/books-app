@@ -1,0 +1,6 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+scripts/import-catalogue/data
+scripts/import-catalogue/reports

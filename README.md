@@ -16,6 +16,7 @@ A full-stack personal literary library application built with React, Node.js, Ex
 ## Technology Stack
 
 ### Frontend
+
 - React 18
 - TypeScript
 - Vite
@@ -23,6 +24,7 @@ A full-stack personal literary library application built with React, Node.js, Ex
 - Vitest
 
 ### Backend
+
 - Node.js 24
 - Express
 - TypeScript
@@ -30,6 +32,7 @@ A full-stack personal literary library application built with React, Node.js, Ex
 - Vitest
 
 ### Shared
+
 - Monorepo structure with pnpm workspaces
 - ES modules
 - Named exports
@@ -83,9 +86,9 @@ pnpm db:indexes
 Create `.env` in the root directory:
 
 ```
-MONGODB_URI=mongodb://localhost:27017/books-app
+MONGO_URI=mongodb://localhost:27017?directConnection=true
 NODE_ENV=development
-PORT=5000
+PORT=6050
 ```
 
 ## Development
@@ -128,6 +131,18 @@ pnpm db:init
 
 # Recreate all indexes
 pnpm db:indexes
+
+# Import prepared author biographies
+pnpm import:authors
+
+# Import prepared book batch
+pnpm import:books
+
+# Replace secondary categories from the prepared dataset
+pnpm import:categories
+
+# Import prepared tags
+pnpm import:tags
 
 # Import Oxford World's Classics catalogue
 pnpm import:catalogue
@@ -178,6 +193,7 @@ The application follows a strict data model documented in the MongoDB architectu
 ### Primary Literary Formats
 
 Fixed enums (not database-managed):
+
 - Fiction
 - Poetry
 - Drama
@@ -193,15 +209,31 @@ The application includes a process to import the initial 488 Oxford World's Clas
 
 ```bash
 pnpm import:catalogue
+
+# Sample dry run (first 4 rows)
+pnpm import:catalogue -- --dry-run --limit=4
+
+# Sample dry run with Open Library enrichment
+pnpm import:catalogue -- --dry-run --limit=4 --enrich=open-library
+
+# Spread-out sample rows with full dry-run documents
+pnpm import:catalogue -- --dry-run --rows=2,120,300,480 --enrich=open-library --show-documents
+
+# Full dry run
+pnpm import:catalogue -- --dry-run
+
+# Write mode
+pnpm import:catalogue -- --write
 ```
 
 This process:
-- Reads from the Excel source (OWC-Title-List-Oct26.xlsx)
+
+- Reads from the CSV source (scripts/import-catalogue/OWC-Title-List-Oct26.csv)
 - Creates or matches authors
 - Creates or matches publishers
 - Generates application UUIDs
 - Avoids duplicates
-- Reports import statistics
+- Reports import statistics, duplicate groups, and review-required rows
 
 ## Notes
 

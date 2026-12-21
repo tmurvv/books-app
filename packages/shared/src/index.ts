@@ -1,5 +1,6 @@
-export { generateId, isValidId } from './types.js';
+export { generateId, isValidId, isValidYear } from './types.js';
 export type {
+  Year,
   BaseDocument,
   Author,
   Publisher,
@@ -14,6 +15,5 @@ export type {
   PrimaryFormat,
   AcquisitionStatus,
   ReadingStatus,
-  CatalogueSource,
 } from './types.js';
 export { PRIMARY_FORMATS, isValidPrimaryFormat } from './types.js';

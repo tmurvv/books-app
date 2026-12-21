@@ -1,12 +1,33 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { config } from 'dotenv';
 import { MongoClient, Db, MongoClientOptions } from 'mongodb';
 
 let client: MongoClient | null = null;
 let database: Db | null = null;
+const DATABASE_NAME = 'books-app';
+
+const loadEnvironment = (): void => {
+  const envPathCandidates = [
+    path.resolve(process.cwd(), '.env'),
+    path.resolve(process.cwd(), '../../.env'),
+  ];
+  const envPath = envPathCandidates.find((candidate) => existsSync(candidate));
+
+  if (envPath) {
+    config({ path: envPath });
+    return;
+  }
+
+  config();
+};
+
+loadEnvironment();
 
 const getMongoUri = (): string => {
-  const uri = process.env.MONGODB_URI;
+  const uri = process.env.MONGO_URI;
   if (!uri) {
-    throw new Error('MONGODB_URI environment variable is not set');
+    throw new Error('MONGO_URI environment variable is not set');
   }
   return uri;
 };
@@ -24,8 +45,8 @@ export const connectDatabase = async (): Promise<Db> => {
 
   client = new MongoClient(uri, options);
   await client.connect();
-  database = client.db();
-  
+  database = client.db(DATABASE_NAME);
+
   console.log('✓ Connected to MongoDB');
   return database;
 };

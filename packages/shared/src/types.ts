@@ -1,13 +1,19 @@
-import { randomUUID } from 'crypto';
-
 // UUID generation and validation
 export const generateId = (): string => {
-  return randomUUID();
+  return crypto.randomUUID();
 };
 
 export const isValidId = (id: string): boolean => {
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[14][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   return uuidRegex.test(id);
+};
+
+declare const yearBrand: unique symbol;
+
+export type Year = number & { readonly [yearBrand]: 'Year' };
+
+export const isValidYear = (value: number): value is Year => {
+  return Number.isInteger(value);
 };
 
 // Global data conventions
@@ -20,10 +26,12 @@ export interface BaseDocument {
 
 // Author types
 export interface Author extends BaseDocument {
-  name: string;
+  firstName: string;
+  lastName: string;
   alternateNames: string[];
-  birthDate?: Date;
-  deathDate?: Date;
+  birthYear?: Year;
+  deathYear?: Year;
+  nationality?: string;
   biography?: string;
   imageUrl?: string;
 }
@@ -51,6 +59,8 @@ export const PRIMARY_FORMATS = [
   'History',
   'Biography & Memoir',
   'Letters & Speeches',
+  'Religion & Mythology',
+  'Collections & Anthologies',
 ] as const;
 
 export type PrimaryFormat = (typeof PRIMARY_FORMATS)[number];
@@ -60,23 +70,19 @@ export const isValidPrimaryFormat = (format: string): format is PrimaryFormat =>
 };
 
 // Book types
-export type CatalogueSource = 
-  | 'Oxford Classics Current Catalogue'
-  | 'Oxford Classics Historical Catalogue'
-  | 'Other';
-
 export interface Book extends BaseDocument {
   title: string;
   subtitle?: string;
   alternateTitles: string[];
   authorIds: string[]; // Array of author UUIDs
   publisherId: string; // Publisher UUID
-  searchablePublicationDate: Date;
-  additionalPublicationDateContext?: string;
+  originYear?: number;
+  originYearAdditionalContext?: string;
   primaryFormat: PrimaryFormat;
   secondaryCategoryIds: string[]; // Array of category UUIDs
-  catalogueSource: CatalogueSource;
+  tagIds: string[]; // Array of tag UUIDs
   description?: string;
+  imageUrl?: string;
 }
 
 // User Engagement types

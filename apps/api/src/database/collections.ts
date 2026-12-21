@@ -2,9 +2,18 @@ import { getDatabase } from './connection.js';
 
 export const initializeCollections = async (): Promise<void> => {
   const db = getDatabase();
-  
-  const collections = ['authors', 'publishers', 'categories', 'books', 'userEngagement', 'blogs', 'aiInteractions', 'tags'];
-  
+
+  const collections = [
+    'authors',
+    'publishers',
+    'categories',
+    'books',
+    'userEngagement',
+    'blogs',
+    'aiInteractions',
+    'tags',
+  ];
+
   for (const name of collections) {
     const exists = await db.listCollections({ name }).hasNext();
     if (!exists) {
@@ -19,7 +28,7 @@ export const initializeIndexes = async (): Promise<void> => {
 
   // Authors indexes
   await db.collection('authors').createIndex({ id: 1 }, { unique: true });
-  await db.collection('authors').createIndex({ name: 1 });
+  await db.collection('authors').createIndex({ lastName: 1, firstName: 1 });
 
   // Publishers indexes
   await db.collection('publishers').createIndex({ id: 1 }, { unique: true });
@@ -36,7 +45,7 @@ export const initializeIndexes = async (): Promise<void> => {
   await db.collection('books').createIndex({ publisherId: 1 });
   await db.collection('books').createIndex({ primaryFormat: 1 });
   await db.collection('books').createIndex({ secondaryCategoryIds: 1 });
-  await db.collection('books').createIndex({ catalogueSource: 1 });
+  await db.collection('books').createIndex({ tagIds: 1 });
 
   // UserEngagement indexes
   await db.collection('userEngagement').createIndex({ id: 1 }, { unique: true });

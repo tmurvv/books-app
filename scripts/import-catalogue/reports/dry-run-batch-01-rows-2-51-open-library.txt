@@ -1,0 +1,1096 @@
+✓ Connected to MongoDB
+[dry-run] would create publisher: Oxford World's Classics
+[dry-run] would create category: British & Irish Literature
+[dry-run] would create category: American Literature
+[dry-run] would create category: European Literature
+[dry-run] would create category: World Literature
+[dry-run] would create category: Classical Literature
+[dry-run] would create category: Political & Social Thought
+[dry-run] would create category: Science & Natural History
+[dry-run] would create category: Travel & Exploration
+[dry-run] would create category: Religion & Spirituality
+[dry-run] would create category: Russian Literature
+[dry-run] would create author: Alexandre Dumas
+[dry-run] would create book: The Count of Monte Cristo
+[dry-run] book document row 2:
+{
+  "id": "542b321d-1afa-4eed-883d-2e51593d1f27",
+  "title": "The Count of Monte Cristo",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "975ab9dc-ef33-4c14-89eb-1249563f71a1 (Alexandre Dumas)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1830,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64b4eea9-ef86-4f12-af36-fc2015f9a05d (European Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Man in the Iron Mask
+[dry-run] book document row 3:
+{
+  "id": "ad1a6879-bcbf-4a48-b5f7-13e8aba96127",
+  "title": "The Man in the Iron Mask",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "975ab9dc-ef33-4c14-89eb-1249563f71a1 (Alexandre Dumas)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1600,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64b4eea9-ef86-4f12-af36-fc2015f9a05d (European Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Three Musketeers
+[dry-run] book document row 4:
+{
+  "id": "f159f0d0-5e8f-47e0-b01c-cf8a2a4f9927",
+  "title": "The Three Musketeers",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "975ab9dc-ef33-4c14-89eb-1249563f71a1 (Alexandre Dumas)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1844,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64b4eea9-ef86-4f12-af36-fc2015f9a05d (European Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Twenty Years After
+[dry-run] book document row 5:
+{
+  "id": "dfe62afa-6fd5-47be-b267-539c1b4cea46",
+  "title": "Twenty Years After",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "975ab9dc-ef33-4c14-89eb-1249563f71a1 (Alexandre Dumas)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1800,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64b4eea9-ef86-4f12-af36-fc2015f9a05d (European Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Ann Radcliffe
+[dry-run] would create book: A Sicilian Romance
+[dry-run] book document row 6:
+{
+  "id": "6b249dc0-2eb6-46fe-b025-8ce0a800ff1a",
+  "title": "A Sicilian Romance",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "33713617-0b6a-433d-ad17-037967866aa8 (Ann Radcliffe)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1790,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "cb3ee369-ca99-416e-a4f2-656be928163b (World Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Italian
+[dry-run] book document row 7:
+{
+  "id": "22a1610e-cbf7-4089-8ed7-d4dc68cda0ad",
+  "title": "The Italian",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "33713617-0b6a-433d-ad17-037967866aa8 (Ann Radcliffe)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 2017,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "cb3ee369-ca99-416e-a4f2-656be928163b (World Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Mysteries of Udolpho
+[dry-run] book document row 8:
+{
+  "id": "c148878a-45a9-47d2-9b3e-d730c0e81607",
+  "title": "The Mysteries of Udolpho",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "33713617-0b6a-433d-ad17-037967866aa8 (Ann Radcliffe)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1794,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Romance of the Forest
+[dry-run] book document row 9:
+{
+  "id": "ae8c5df5-07c9-46b9-8f96-e07061ebbc05",
+  "title": "The Romance of the Forest",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "33713617-0b6a-433d-ad17-037967866aa8 (Ann Radcliffe)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1792,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Anna Sewell
+[dry-run] would create book: Black Beauty
+[dry-run] book document row 10:
+{
+  "id": "3efd4b64-5edf-407a-bbc8-0c2c2162fa27",
+  "title": "Black Beauty",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "aec158c1-67ba-45d9-897a-b1b46093e1b0 (Anna Sewell)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "cb3ee369-ca99-416e-a4f2-656be928163b (World Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Anne Brontë
+[dry-run] would create book: Agnes Grey
+[dry-run] book document row 11:
+{
+  "id": "890f8dca-c8ba-4b96-ad12-4c99d00ef929",
+  "title": "Agnes Grey",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "d4c0856c-701b-4e08-a1d0-81e3962b54f6 (Anne Brontë)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1847,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Tenant of Wildfell Hall
+[dry-run] book document row 12:
+{
+  "id": "3e183298-069b-491c-8305-faba6884e0c5",
+  "title": "The Tenant of Wildfell Hall",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "d4c0856c-701b-4e08-a1d0-81e3962b54f6 (Anne Brontë)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1847,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Anthony Hope
+[dry-run] would create book: The Prisoner of Zenda
+[dry-run] book document row 13:
+{
+  "id": "db84fbbf-f367-4fab-ae14-40e5fb30cd81",
+  "title": "The Prisoner of Zenda",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "4a564d24-44c4-425f-b1bb-0b36e17818e3 (Anthony Hope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1800,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Anthony Trollope
+[dry-run] would create book: An Autobiography
+[dry-run] book document row 14:
+{
+  "id": "6ff4d1ee-ce5d-4ab6-91e9-76a4cc483705",
+  "title": "An Autobiography",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 2016,
+  "primaryFormat": "Biography & Memoir",
+  "secondaryCategoryIds": [
+    "cb3ee369-ca99-416e-a4f2-656be928163b (World Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Barchester Towers
+[dry-run] book document row 15:
+{
+  "id": "52b50550-dd04-4a8f-8e90-300b71e59194",
+  "title": "Barchester Towers",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1815,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Can You Forgive Her?
+[dry-run] book document row 16:
+{
+  "id": "444a5785-c426-4cda-8635-6b616d3b72ad",
+  "title": "Can You Forgive Her?",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1800,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Cousin Henry
+[dry-run] book document row 17:
+{
+  "id": "5bb57484-767f-482c-9216-ab63ebd1c60d",
+  "title": "Cousin Henry",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1879,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Doctor Thorne
+[dry-run] book document row 18:
+{
+  "id": "849d7411-3a3d-4c2e-b7af-a4e2381077d3",
+  "title": "Doctor Thorne",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1858,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Framley Parsonage
+[dry-run] book document row 19:
+{
+  "id": "7a2628e4-0455-460b-af54-4f3db979e1d8",
+  "title": "Framley Parsonage",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1861,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Lady Anna
+[dry-run] book document row 20:
+{
+  "id": "783673f0-d3c4-4bf2-94bd-41639e8da1f7",
+  "title": "Lady Anna",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1874,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Orley Farm
+[dry-run] book document row 21:
+{
+  "id": "f4e07362-9117-4592-89f3-ba74cb0f1416",
+  "title": "Orley Farm",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 2018,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Phineas Finn
+[dry-run] book document row 22:
+{
+  "id": "ea1955b6-0463-47e0-97b1-b40177902822",
+  "title": "Phineas Finn",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 2011,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Phineas Redux
+[dry-run] book document row 23:
+{
+  "id": "e8eb86e5-1fdd-4dff-b830-9189ec1356b0",
+  "title": "Phineas Redux",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1800,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Rachel Ray
+[dry-run] book document row 24:
+{
+  "id": "786dc1d9-9d61-4fbc-9e0b-5b09170f8703",
+  "title": "Rachel Ray",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1863,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The American Senator
+[dry-run] book document row 25:
+{
+  "id": "e83fc855-1360-454e-8d8e-820106190046",
+  "title": "The American Senator",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1877,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)",
+    "de440525-d691-4ed5-93b3-687a6bb3993d (American Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Duke's Children
+[dry-run] book document row 26:
+{
+  "id": "505d2af7-ebcd-4abd-bcd5-42f313a0498d",
+  "title": "The Duke's Children",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 2011,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Eustace Diamonds
+[dry-run] book document row 27:
+{
+  "id": "51e0b091-7e71-4de6-b981-6935b0ce016a",
+  "title": "The Eustace Diamonds",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1872,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Last Chronicle of Barset
+[dry-run] book document row 28:
+{
+  "id": "974c1fed-6799-4db6-86de-ad8bf7ed8704",
+  "title": "The Last Chronicle of Barset",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1867,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Prime Minister
+[dry-run] book document row 29:
+{
+  "id": "99ce8160-1403-476e-bd20-5c8f6e665165",
+  "title": "The Prime Minister",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1876,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Small House at Allington
+[dry-run] book document row 30:
+{
+  "id": "e3794e6c-456c-49ef-b707-de25cb1142ae",
+  "title": "The Small House at Allington",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1864,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Warden
+[dry-run] book document row 31:
+{
+  "id": "1c4e0c21-fdd3-4110-a5aa-b4d5d57b4a18",
+  "title": "The Warden",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1809,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Way We Live Now
+[dry-run] book document row 32:
+{
+  "id": "8aa7e2c1-87d8-4f98-876c-d42470c69f6a",
+  "title": "The Way We Live Now",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "2730a48e-ec8a-4003-97c1-22bc7fad1aab (Anthony Trollope)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1875,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)",
+    "de440525-d691-4ed5-93b3-687a6bb3993d (American Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Arthur Conan Doyle
+[dry-run] would create book: A Study in Scarlet
+[dry-run] book document row 33:
+{
+  "id": "852714c2-baf6-4d08-a409-0a51bc178cbf",
+  "title": "A Study in Scarlet",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "1c95223d-f5e4-404b-829b-d011cf0db301 (Arthur Conan Doyle)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1887,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Gothic Tales
+[dry-run] book document row 34:
+{
+  "id": "02bc8b7a-dba7-4e89-bed0-5e3d8808bc6d",
+  "title": "Gothic Tales",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "1c95223d-f5e4-404b-829b-d011cf0db301 (Arthur Conan Doyle)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 2016,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Sherlock Holmes
+[dry-run] book document row 35:
+{
+  "id": "5c081b2b-de81-4307-b679-4bd3a3e8d596",
+  "title": "Sherlock Holmes",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "1c95223d-f5e4-404b-829b-d011cf0db301 (Arthur Conan Doyle)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 2014,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Adventures of Sherlock Holmes
+[dry-run] book document row 36:
+{
+  "id": "f56fde13-5be5-4cd1-9720-8e442860920a",
+  "title": "The Adventures of Sherlock Holmes",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "1c95223d-f5e4-404b-829b-d011cf0db301 (Arthur Conan Doyle)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1892,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Case-Book of Sherlock Holmes
+[dry-run] book document row 37:
+{
+  "id": "f1864d41-0564-4263-a663-1b021283e992",
+  "title": "The Case-Book of Sherlock Holmes",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "1c95223d-f5e4-404b-829b-d011cf0db301 (Arthur Conan Doyle)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1927,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)",
+    "64b4eea9-ef86-4f12-af36-fc2015f9a05d (European Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Hound of the Baskervilles
+[dry-run] book document row 38:
+{
+  "id": "34c3171d-ba11-450e-adeb-632ea193bdcf",
+  "title": "The Hound of the Baskervilles",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "1c95223d-f5e4-404b-829b-d011cf0db301 (Arthur Conan Doyle)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1900,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Lost World
+[dry-run] book document row 39:
+{
+  "id": "adc52943-9968-4939-a00d-00502fecf749",
+  "title": "The Lost World",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "1c95223d-f5e4-404b-829b-d011cf0db301 (Arthur Conan Doyle)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1900,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: The Memoirs of Sherlock Holmes
+[dry-run] book document row 40:
+{
+  "id": "477cc063-1156-4a34-a796-11d401aeec0f",
+  "title": "The Memoirs of Sherlock Holmes",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "1c95223d-f5e4-404b-829b-d011cf0db301 (Arthur Conan Doyle)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1988,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Arthur Morrison
+[dry-run] would create book: A Child of the Jago
+[dry-run] book document row 41:
+{
+  "id": "9f663ad1-46a3-433b-b50a-fb1c76c3f39c",
+  "title": "A Child of the Jago",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "825d7aaa-b103-406c-a289-293d9e2bf86c (Arthur Morrison)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1896,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Benjamin Disraeli
+[dry-run] would create book: Sybil
+[dry-run] book document row 42:
+{
+  "id": "cd790ce0-f320-47e9-8d56-63a8892eea5a",
+  "title": "Sybil",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "34f2f794-49b4-4a27-8dd9-273626bc3dbf (Benjamin Disraeli)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1830,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Bram Stoker
+[dry-run] would create book: Dracula
+[dry-run] book document row 43:
+{
+  "id": "0dd13827-ae6d-402c-8820-086170139c65",
+  "title": "Dracula",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "54f92631-440b-4a7e-b31f-2f4dc12a1260 (Bram Stoker)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1897,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Carlo Collodi
+[dry-run] would create book: The Adventures of Pinocchio
+[dry-run] book document row 44:
+{
+  "id": "48c53893-65ae-442a-9042-5d5051b03a96",
+  "title": "The Adventures of Pinocchio",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "8c26c9da-0048-462a-907b-5323eb849342 (Carlo Collodi)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1883,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Charles Brockden Brown
+[dry-run] would create book: Wieland; or the Transformation and Memoirs of Carwin, The Biloquist
+[dry-run] book document row 45:
+{
+  "id": "22187497-179b-42ee-8122-da58a547fe9d",
+  "title": "Wieland; or the Transformation and Memoirs of Carwin, The Biloquist",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "d82aec5e-5e47-4627-b9e8-f70e8ecc6b4d (Charles Brockden Brown)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1798,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "de440525-d691-4ed5-93b3-687a6bb3993d (American Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Charles Darwin
+[dry-run] would create book: Darwin: Evolutionary Writings
+[dry-run] book document row 46:
+{
+  "id": "98bfcb9c-cf37-438e-953e-586937d5c635",
+  "title": "Darwin: Evolutionary Writings",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "e6075151-f5b8-466d-b2d3-26b09d357ca6 (Charles Darwin)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 2008,
+  "primaryFormat": "Biography & Memoir",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)",
+    "18e215c0-0ae9-4726-8c63-d69ef5c3b703 (Science & Natural History)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: On the Origin of Species
+[dry-run] book document row 47:
+{
+  "id": "01a871e7-cc2a-4a8f-83eb-bdae9ed6e9d6",
+  "title": "On the Origin of Species",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "e6075151-f5b8-466d-b2d3-26b09d357ca6 (Charles Darwin)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1859,
+  "primaryFormat": "History",
+  "secondaryCategoryIds": [
+    "18e215c0-0ae9-4726-8c63-d69ef5c3b703 (Science & Natural History)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create author: Charles Dickens
+[dry-run] would create book: A Christmas Carol and Other Christmas Books
+[dry-run] book document row 48:
+{
+  "id": "6a4fdd97-c771-469e-9505-9d6616140d6f",
+  "title": "A Christmas Carol and Other Christmas Books",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "677e5b64-eba6-4bcb-af1a-e4dea9d45624 (Charles Dickens)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1964,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: A Tale of Two Cities
+[dry-run] book document row 49:
+{
+  "id": "6dffc2d1-1c3e-4ee8-a234-bae6099d8c16",
+  "title": "A Tale of Two Cities",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "677e5b64-eba6-4bcb-af1a-e4dea9d45624 (Charles Dickens)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1832,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)",
+    "64b4eea9-ef86-4f12-af36-fc2015f9a05d (European Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Barnaby Rudge
+[dry-run] book document row 50:
+{
+  "id": "9f2e0029-ad92-4bd4-bbdb-57aca467c378",
+  "title": "Barnaby Rudge",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "677e5b64-eba6-4bcb-af1a-e4dea9d45624 (Charles Dickens)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1840,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+[dry-run] would create book: Bleak House
+[dry-run] book document row 51:
+{
+  "id": "8561971a-3d6e-442c-9e85-b95ab36c1e5c",
+  "title": "Bleak House",
+  "subtitle": null,
+  "alternateTitles": [],
+  "authorIds": [
+    "677e5b64-eba6-4bcb-af1a-e4dea9d45624 (Charles Dickens)"
+  ],
+  "publisherId": "7db2f468-e1d8-49fc-aae8-8cd1281232f7",
+  "originYear": 1850,
+  "primaryFormat": "Fiction",
+  "secondaryCategoryIds": [
+    "64102bf9-7932-46ef-af4c-42146fd74b22 (British & Irish Literature)"
+  ],
+  "catalogueSource": "Oxford Classics Current Catalogue",
+  "description": null,
+  "createdOn": "2026-12-19T22:23:08.830Z",
+  "updatedOn": "2026-12-19T22:23:08.830Z"
+}
+
+Import summary
+{
+  "rowsRead": 50,
+  "rowsProcessed": 50,
+  "invalidRows": 0,
+  "duplicatesInCsv": 0,
+  "authorsCreated": 14,
+  "booksCreated": 50,
+  "booksUpdated": 0,
+  "booksSkipped": 0,
+  "categoriesCreated": 10,
+  "reviewRequired": 0,
+  "errors": 0
+}
+✓ Disconnected from MongoDB

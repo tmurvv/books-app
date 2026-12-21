@@ -37,8 +37,8 @@ describe('UUID utilities', () => {
 });
 
 describe('Primary formats', () => {
-  it('has 8 primary formats', () => {
-    expect(PRIMARY_FORMATS).toHaveLength(8);
+  it('has 10 primary formats', () => {
+    expect(PRIMARY_FORMATS).toHaveLength(10);
   });
 
   it('validates correct formats', () => {
@@ -63,6 +63,7 @@ describe('Primary formats', () => {
     expect(PRIMARY_FORMATS).toContain('History');
     expect(PRIMARY_FORMATS).toContain('Biography & Memoir');
     expect(PRIMARY_FORMATS).toContain('Letters & Speeches');
+    expect(PRIMARY_FORMATS).toContain('Religion & Mythology');
+    expect(PRIMARY_FORMATS).toContain('Collections & Anthologies');
   });
 });
-
