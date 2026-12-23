@@ -51,7 +51,8 @@ export interface Category extends BaseDocument {
 
 // Primary literary formats (enum)
 export const PRIMARY_FORMATS = [
-  'Fiction',
+  'Novels and Novellas',
+  'Short Stories',
   'Poetry',
   'Drama',
   'Essays & Criticism',
@@ -101,6 +102,7 @@ export interface UserEngagement extends BaseDocument {
   readingStatus: ReadingStatus;
   currentPage: number;
   totalPages: number;
+  dateReadUncertain?: boolean;
   dateAcquired?: Date;
   dateStarted?: Date;
   dateFinished?: Date;

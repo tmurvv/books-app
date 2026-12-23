@@ -7,6 +7,20 @@ export type CatalogueRecord = {
   [field: string]: unknown;
 };
 
+export type UserEngagementRecord = {
+  id: string;
+  bookId: string;
+  acquisitionStatus: string;
+  readingStatus: string;
+  currentPage: number;
+  totalPages: number;
+  dateReadUncertain?: boolean;
+  dateStarted?: string | null;
+  dateFinished?: string | null;
+  createdOn: string;
+  updatedOn: string;
+};
+
 const request = async <Response>(url: string, init?: RequestInit): Promise<Response> => {
   const response = await fetch(url, {
     ...init,
@@ -35,9 +49,17 @@ const request = async <Response>(url: string, init?: RequestInit): Promise<Respo
 export const listCatalogueRecords = async (
   resource: CatalogueResource,
   search = '',
+  options?: { includeFuzzy?: boolean },
 ): Promise<CatalogueRecord[]> => {
-  const query = search ? `?search=${encodeURIComponent(search)}` : '';
-  return request<CatalogueRecord[]>(`/api/${resource}${query}`);
+  const queryParams = new URLSearchParams();
+  if (search) {
+    queryParams.set('search', search);
+  }
+  if (options?.includeFuzzy === true) {
+    queryParams.set('includeFuzzy', 'true');
+  }
+  const query = queryParams.toString();
+  return request<CatalogueRecord[]>(`/api/${resource}${query ? `?${query}` : ''}`);
 };
 
 export const createCatalogueRecord = async (
@@ -66,4 +88,30 @@ export const deleteCatalogueRecord = async (
   id: string,
 ): Promise<void> => {
   await request<void>(`/api/${resource}/${id}`, { method: 'DELETE' });
+};
+
+export const getUserEngagement = async (bookId: string): Promise<UserEngagementRecord | null> => {
+  return request<UserEngagementRecord | null>(`/api/user-engagement/${bookId}`);
+};
+
+export const listUserEngagementRecords = async (): Promise<UserEngagementRecord[]> => {
+  return request<UserEngagementRecord[]>('/api/user-engagement');
+};
+
+export const updateUserEngagement = async (
+  bookId: string,
+  payload: {
+    acquisitionStatus: string;
+    readingStatus: string;
+    currentPage: number;
+    totalPages: number;
+    dateReadUncertain: boolean;
+    dateStarted: string | null;
+    dateFinished: string | null;
+  },
+): Promise<UserEngagementRecord> => {
+  return request<UserEngagementRecord>(`/api/user-engagement/${bookId}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
 };

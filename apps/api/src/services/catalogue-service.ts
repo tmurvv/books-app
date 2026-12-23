@@ -44,7 +44,9 @@ const validateBookReferences = async (payload: Record<string, unknown>): Promise
     authorIds.filter((id): id is string => typeof id === 'string'),
     'author',
   );
-  await ensureIdsExist('publishers', [publisherId], 'publisher');
+  if (publisherId.length > 0) {
+    await ensureIdsExist('publishers', [publisherId], 'publisher');
+  }
   await ensureIdsExist(
     'categories',
     secondaryCategoryIds.filter((id): id is string => typeof id === 'string'),
@@ -97,8 +99,9 @@ const assertNotReferenced = async (resource: CatalogueResource, id: string): Pro
 export const listCatalogue = async (
   resource: CatalogueResource,
   search: string | undefined,
+  options?: { includeFuzzy?: boolean },
 ): Promise<CatalogueDocument[]> => {
-  return listCatalogueDocuments(resource, search);
+  return listCatalogueDocuments(resource, search, options?.includeFuzzy === true);
 };
 
 export const getCatalogueItem = async (

@@ -105,6 +105,7 @@ const validateTag = (record: Record<string, unknown>): EntityPayload => {
 
 const validateBook = (record: Record<string, unknown>): EntityPayload => {
   const primaryFormat = requireString(record, 'primaryFormat');
+  const publisherId = requireString(record, 'publisherId', true);
   if (!PRIMARY_FORMATS.some((format) => format === primaryFormat)) {
     throw new AppError(400, 'primaryFormat is invalid');
   }
@@ -115,7 +116,7 @@ const validateBook = (record: Record<string, unknown>): EntityPayload => {
     ...(optionalString(record, 'subtitle') ? { subtitle: optionalString(record, 'subtitle') } : {}),
     alternateTitles: stringArray(record, 'alternateTitles'),
     authorIds: stringArray(record, 'authorIds', true),
-    publisherId: requireString(record, 'publisherId'),
+    publisherId,
     ...(typeof originYear === 'number' ? { originYear } : {}),
     ...(optionalString(record, 'originYearAdditionalContext')
       ? { originYearAdditionalContext: optionalString(record, 'originYearAdditionalContext') }

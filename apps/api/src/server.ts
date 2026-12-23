@@ -3,6 +3,7 @@ import { connectDatabase, closeDatabase } from './database/connection.js';
 import { initializeCollections } from './database/collections.js';
 import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
 import { catalogueRouter } from './routes/catalogue-routes.js';
+import { userEngagementRouter } from './routes/user-engagement-routes.js';
 
 const app = express();
 const PORT = process.env.PORT || 6050;
@@ -20,6 +21,7 @@ app.get('/api', (req, res) => {
   res.json({ message: 'Books App API' });
 });
 app.use('/api', catalogueRouter);
+app.use('/api', userEngagementRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
 

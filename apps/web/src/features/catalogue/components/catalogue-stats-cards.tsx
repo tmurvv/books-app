@@ -1,5 +1,8 @@
 type CatalogueStatsCardsProps = {
   totalTitles: number;
+  ownedCount: number;
+  readingCount: number;
+  wishlistCount: number;
 };
 
 const statItems = [
@@ -9,12 +12,17 @@ const statItems = [
   { key: 'wishlist', label: 'Wishlist' },
 ] as const;
 
-export const CatalogueStatsCards = ({ totalTitles }: CatalogueStatsCardsProps) => {
+export const CatalogueStatsCards = ({
+  totalTitles,
+  ownedCount,
+  readingCount,
+  wishlistCount,
+}: CatalogueStatsCardsProps) => {
   const statValues: Record<(typeof statItems)[number]['key'], number> = {
     total: totalTitles,
-    owned: 0,
-    reading: 0,
-    wishlist: 0,
+    owned: ownedCount,
+    reading: readingCount,
+    wishlist: wishlistCount,
   };
 
   return (

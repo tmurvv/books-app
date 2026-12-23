@@ -12,7 +12,8 @@ export const createCatalogueController = (resource: CatalogueResource) => ({
   list: async (request: Request, response: Response, next: NextFunction): Promise<void> => {
     try {
       const search = typeof request.query.search === 'string' ? request.query.search : undefined;
-      response.json(await listCatalogue(resource, search));
+      const includeFuzzy = request.query.includeFuzzy === 'true';
+      response.json(await listCatalogue(resource, search, { includeFuzzy }));
     } catch (error) {
       next(error);
     }

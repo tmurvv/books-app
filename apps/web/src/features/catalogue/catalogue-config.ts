@@ -76,7 +76,6 @@ export const getFields = (
         key: 'publisherId',
         label: 'Publisher',
         type: 'select',
-        required: true,
         options: recordOptions('publishers', references.publishers),
       },
       { key: 'originYear', label: 'Origin year', type: 'number' },

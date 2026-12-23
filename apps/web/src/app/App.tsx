@@ -1,22 +1,33 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, House, Landmark, Library, Tags, Users } from 'lucide-react';
+import { BarChart3, BookOpen, House, Landmark, Library, Tags, Users } from 'lucide-react';
 import { CataloguePage } from '../features/catalogue/catalogue-page';
 import { LibraryHome } from '../features/catalogue/components/library-home';
+import { OwcQuarterlyProgressGraph } from '../features/catalogue/components/owc-quarterly-progress-graph';
 import type { CatalogueResource } from '../services/catalogue-api';
 import { LeftRailNavItem } from './left-rail-nav-item';
 import './App.css';
 
 const RESOURCES: CatalogueResource[] = ['books', 'authors', 'publishers', 'categories', 'tags'];
 
-const getResourceFromPath = (): CatalogueResource | null => {
+type AppSection = CatalogueResource | 'graphs' | null;
+
+const isCatalogueResourceSection = (section: AppSection): section is CatalogueResource => {
+  return section !== null && section !== 'graphs';
+};
+
+const getSectionFromPath = (): AppSection => {
   const segment = window.location.pathname.split('/').filter(Boolean)[0];
+  if (segment === 'graphs') {
+    return 'graphs';
+  }
+
   return RESOURCES.find((resource) => resource === segment) ?? null;
 };
 
 type LeftRailNavItem = {
-  key: CatalogueResource | 'home';
+  key: CatalogueResource | 'home' | 'graphs';
   label: string;
-  resource: CatalogueResource | null;
+  resource: AppSection;
   icon: typeof House;
 };
 
@@ -27,23 +38,43 @@ const LEFT_RAIL_NAV_ITEMS: LeftRailNavItem[] = [
   { key: 'publishers', label: 'Publishers', resource: 'publishers', icon: Landmark },
   { key: 'categories', label: 'Categories', resource: 'categories', icon: Library },
   { key: 'tags', label: 'Tags', resource: 'tags', icon: Tags },
+  { key: 'graphs', label: 'Graphs', resource: 'graphs', icon: BarChart3 },
 ];
 
 export const App = () => {
-  const [resource, setResource] = useState<CatalogueResource | null>(getResourceFromPath);
+  const [section, setSection] = useState<AppSection>(getSectionFromPath);
+  const [booksViewVersion, setBooksViewVersion] = useState(0);
 
   useEffect(() => {
-    const handlePopState = () => setResource(getResourceFromPath());
+    const handlePopState = () => setSection(getSectionFromPath());
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = (nextResource: CatalogueResource | null) => {
-    window.history.pushState({}, '', nextResource ? `/${nextResource}` : '/');
-    setResource(nextResource);
-  };
+  const navigate = (
+    nextSection: AppSection,
+    queryParams?: Record<string, string | undefined>,
+    options?: { resetBooksView?: boolean },
+  ) => {
+    if (options?.resetBooksView && nextSection === 'books') {
+      setBooksViewVersion((currentVersion) => currentVersion + 1);
+    }
 
-  const topNavItems: CatalogueResource[] = ['books', 'authors', 'publishers', 'categories', 'tags'];
+    const path = nextSection ? `/${nextSection}` : '/';
+    const searchParams = new URLSearchParams();
+    if (queryParams) {
+      Object.entries(queryParams).forEach(([key, value]) => {
+        if (value) {
+          searchParams.set(key, value);
+        }
+      });
+    }
+
+    const query = searchParams.toString();
+    const url = query ? `${path}?${query}` : path;
+    window.history.pushState({}, '', url);
+    setSection(nextSection);
+  };
 
   return (
     <div className="app">
@@ -59,8 +90,15 @@ export const App = () => {
                 key={item.key}
                 label={item.label}
                 icon={item.icon}
-                isActive={resource === item.resource}
-                onClick={() => navigate(item.resource)}
+                isActive={section === item.resource}
+                onClick={() => {
+                  if (item.resource === 'books') {
+                    navigate('books', undefined, { resetBooksView: true });
+                    return;
+                  }
+
+                  navigate(item.resource);
+                }}
               />
             );
           })}
@@ -69,32 +107,26 @@ export const App = () => {
       </aside>
 
       <div className="content-shell">
-        <header className="top-bar">
-          <nav className="top-bar__nav" aria-label="Sections">
-            {topNavItems.map((item) => (
-              <button
-                type="button"
-                key={item}
-                className={resource === item ? 'is-active' : ''}
-                onClick={() => navigate(item)}
-              >
-                {item[0].toUpperCase() + item.slice(1)}
-              </button>
-            ))}
-          </nav>
-          <div className="top-bar__actions">
-            <span aria-hidden>⌕</span>
-            <span aria-hidden>◦</span>
-            <span aria-hidden>◦</span>
-          </div>
+        <header className="bookshelf-banner" aria-hidden="true">
+          <img src="/images/bookshelf_banner.png" alt="" />
         </header>
 
         <main className="parchment-canvas">
-          {resource ? (
-            <CataloguePage key={resource} resource={resource} />
-          ) : (
-            <LibraryHome onNavigate={navigate} />
-          )}
+          <div className="parchment-canvas__gold-leaf" aria-hidden="true" />
+          <div className="parchment-canvas__content">
+            {isCatalogueResourceSection(section) ? (
+              <CataloguePage
+                key={section === 'books' ? `books-${booksViewVersion}` : section}
+                resource={section}
+              />
+            ) : section === 'graphs' ? (
+              <OwcQuarterlyProgressGraph
+                onSelectFormat={(formatName) => navigate('books', { format: formatName })}
+              />
+            ) : (
+              <LibraryHome onNavigate={(nextResource) => navigate(nextResource)} />
+            )}
+          </div>
         </main>
       </div>
     </div>

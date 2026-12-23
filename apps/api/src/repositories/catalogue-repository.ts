@@ -2,6 +2,7 @@ import type { Filter } from 'mongodb';
 import { getDatabase } from '../database/connection.js';
 import type { CatalogueDocument, CatalogueResource } from '../models/catalogue.js';
 import { compareBookTitles } from '../utils/book-title-sort.js';
+import { getFuzzyMatchedBooks } from '../utils/fuzzy-book-search.js';
 
 const sortByResource: Record<CatalogueResource, Record<string, 1>> = {
   authors: { lastName: 1, firstName: 1 },
@@ -31,9 +32,66 @@ const compareBooksByTitle = (left: CatalogueDocument, right: CatalogueDocument):
   return compareBookTitles(getTitle(left), getTitle(right));
 };
 
+const findMatchingAuthorIds = async (search: string): Promise<string[]> => {
+  const authorCollection = getDatabase().collection<CatalogueDocument>('authors');
+  const searchRegex = escapeRegex(search);
+  const authorSearchFilter: Filter<CatalogueDocument> = {
+    $or: [
+      { firstName: { $regex: searchRegex, $options: 'i' } },
+      { lastName: { $regex: searchRegex, $options: 'i' } },
+      { alternateNames: { $elemMatch: { $regex: searchRegex, $options: 'i' } } },
+      {
+        $expr: {
+          $regexMatch: {
+            input: {
+              $trim: {
+                input: {
+                  $concat: [
+                    { $ifNull: ['$firstName', ''] },
+                    ' ',
+                    { $ifNull: ['$lastName', ''] },
+                  ],
+                },
+              },
+            },
+            regex: searchRegex,
+            options: 'i',
+          },
+        },
+      },
+      {
+        $expr: {
+          $regexMatch: {
+            input: {
+              $trim: {
+                input: {
+                  $concat: [
+                    { $ifNull: ['$lastName', ''] },
+                    ' ',
+                    { $ifNull: ['$firstName', ''] },
+                  ],
+                },
+              },
+            },
+            regex: searchRegex,
+            options: 'i',
+          },
+        },
+      },
+    ],
+  };
+  const matchingAuthors = await authorCollection
+    .find(authorSearchFilter, { projection: { _id: 0, id: 1 } })
+    .toArray();
+  return matchingAuthors
+    .map((author) => (typeof author.id === 'string' ? author.id : ''))
+    .filter((authorId) => authorId.length > 0);
+};
+
 export const listCatalogueDocuments = async (
   resource: CatalogueResource,
   search: string | undefined,
+  includeFuzzy = false,
 ): Promise<CatalogueDocument[]> => {
   const collection = getDatabase().collection<CatalogueDocument>(resource);
   const filter: Filter<CatalogueDocument> = search
@@ -43,12 +101,39 @@ export const listCatalogueDocuments = async (
         })),
       }
     : {};
-  const query = collection.find(filter, { projection: { _id: 0 } });
   if (resource === 'books') {
-    const books = await query.toArray();
+    if (search) {
+      const matchingAuthorIds = await findMatchingAuthorIds(search);
+      const booksFilter: Filter<CatalogueDocument> =
+        matchingAuthorIds.length > 0
+          ? {
+              $or: [
+                ...searchableFields.books.map((field) => ({
+                  [field]: { $regex: escapeRegex(search), $options: 'i' },
+                })),
+                { authorIds: { $in: matchingAuthorIds } },
+              ],
+            }
+          : filter;
+      const regexMatchedBooks = await collection.find(booksFilter, { projection: { _id: 0 } }).toArray();
+      if (regexMatchedBooks.length > 0) {
+        return regexMatchedBooks.sort(compareBooksByTitle);
+      }
+
+      if (!includeFuzzy) {
+        return [];
+      }
+
+      const allBooks = await collection.find({}, { projection: { _id: 0 } }).toArray();
+      const fuzzyMatchedBooks = getFuzzyMatchedBooks(allBooks, search);
+      return fuzzyMatchedBooks.sort(compareBooksByTitle);
+    }
+
+    const books = await collection.find({}, { projection: { _id: 0 } }).toArray();
     return books.sort(compareBooksByTitle);
   }
 
+  const query = collection.find(filter, { projection: { _id: 0 } });
   return query.sort(sortByResource[resource]).toArray();
 };
 
