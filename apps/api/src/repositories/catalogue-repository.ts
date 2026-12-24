@@ -13,7 +13,7 @@ const sortByResource: Record<CatalogueResource, Record<string, 1>> = {
 };
 
 const searchableFields: Record<CatalogueResource, string[]> = {
-  authors: ['firstName', 'lastName', 'nationality'],
+  authors: ['firstName', 'lastName', 'alternateNames', 'nationality'],
   books: ['title', 'subtitle', 'description'],
   publishers: ['name', 'country'],
   categories: ['name', 'description'],

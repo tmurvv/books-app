@@ -45,6 +45,17 @@ const optionalInteger = (record: Record<string, unknown>, field: string): number
   return value;
 };
 
+const optionalBoolean = (record: Record<string, unknown>, field: string): boolean | undefined => {
+  const value = record[field];
+  if (typeof value === 'undefined' || value === null || value === '') {
+    return undefined;
+  }
+  if (typeof value !== 'boolean') {
+    throw new AppError(400, `${field} must be a boolean`);
+  }
+  return value;
+};
+
 const stringArray = (
   record: Record<string, unknown>,
   field: string,
@@ -66,12 +77,25 @@ const stringArray = (
 const validateAuthor = (record: Record<string, unknown>): EntityPayload => {
   const birthYear = optionalInteger(record, 'birthYear');
   const deathYear = optionalInteger(record, 'deathYear');
+  const birthYearIsApproximate = optionalBoolean(record, 'birthYearIsApproximate');
+  const deathYearIsApproximate = optionalBoolean(record, 'deathYearIsApproximate');
+
+  if (birthYearIsApproximate === true && typeof birthYear !== 'number') {
+    throw new AppError(400, 'birthYearIsApproximate requires birthYear');
+  }
+
+  if (deathYearIsApproximate === true && typeof deathYear !== 'number') {
+    throw new AppError(400, 'deathYearIsApproximate requires deathYear');
+  }
+
   return {
     firstName: requireString(record, 'firstName', true),
     lastName: requireString(record, 'lastName'),
     alternateNames: stringArray(record, 'alternateNames'),
     ...(typeof birthYear === 'number' ? { birthYear } : {}),
     ...(typeof deathYear === 'number' ? { deathYear } : {}),
+    ...(typeof birthYearIsApproximate === 'boolean' ? { birthYearIsApproximate } : {}),
+    ...(typeof deathYearIsApproximate === 'boolean' ? { deathYearIsApproximate } : {}),
     ...(optionalString(record, 'nationality')
       ? { nationality: optionalString(record, 'nationality') }
       : {}),

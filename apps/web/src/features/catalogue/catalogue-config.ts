@@ -2,7 +2,7 @@ import { PRIMARY_FORMATS } from '@books-app/shared';
 import type { CatalogueRecord, CatalogueResource } from '../../services/catalogue-api';
 import { formatBookTitleForDisplay } from './book-title-display';
 
-export type FormValue = string | string[];
+export type FormValue = string | string[] | boolean;
 
 export type SelectOption = {
   value: string;
@@ -12,7 +12,7 @@ export type SelectOption = {
 export type FieldConfig = {
   key: string;
   label: string;
-  type: 'text' | 'number' | 'textarea' | 'list' | 'select' | 'multiselect';
+  type: 'text' | 'number' | 'textarea' | 'list' | 'select' | 'multiselect' | 'checkbox';
   required?: boolean;
   options?: SelectOption[];
 };
@@ -53,7 +53,9 @@ export const getFields = (
       { key: 'lastName', label: 'Last name', type: 'text', required: true },
       { key: 'alternateNames', label: 'Alternate names', type: 'list' },
       { key: 'birthYear', label: 'Birth year', type: 'number' },
+      { key: 'birthYearIsApproximate', label: 'Birth year is approximate', type: 'checkbox' },
       { key: 'deathYear', label: 'Death year', type: 'number' },
+      { key: 'deathYearIsApproximate', label: 'Death year is approximate', type: 'checkbox' },
       { key: 'nationality', label: 'Nationality', type: 'text' },
       { key: 'biography', label: 'Biography', type: 'textarea' },
       { key: 'imageUrl', label: 'Image URL', type: 'text' },
@@ -124,7 +126,12 @@ export const getFields = (
 
 export const createEmptyValues = (fields: FieldConfig[]): Record<string, FormValue> => {
   return fields.reduce<Record<string, FormValue>>((values, field) => {
-    values[field.key] = field.type === 'multiselect' || field.type === 'list' ? [] : '';
+    values[field.key] =
+      field.type === 'multiselect' || field.type === 'list'
+        ? []
+        : field.type === 'checkbox'
+          ? false
+          : '';
     return values;
   }, {});
 };
@@ -139,6 +146,8 @@ export const recordToFormValues = (
       values[field.key] = Array.isArray(value)
         ? value.filter((item): item is string => typeof item === 'string')
         : [];
+    } else if (field.type === 'checkbox') {
+      values[field.key] = typeof value === 'boolean' ? value : false;
     } else {
       values[field.key] =
         typeof value === 'number' ? String(value) : typeof value === 'string' ? value : '';
@@ -155,6 +164,8 @@ export const formValuesToPayload = (
     const value = values[field.key];
     if (field.type === 'number') {
       payload[field.key] = typeof value === 'string' && value ? Number(value) : undefined;
+    } else if (field.type === 'checkbox') {
+      payload[field.key] = typeof value === 'boolean' ? value : false;
     } else {
       payload[field.key] = value;
     }

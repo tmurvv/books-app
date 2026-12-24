@@ -19,6 +19,11 @@ import {
   type ReferenceData,
 } from './catalogue-config';
 import { BookDetailPage } from './components/book-detail-page';
+import { AuthorCatalogueStatsCards } from './components/author-catalogue-stats-cards';
+import { AuthorCatalogueToolbar } from './components/author-catalogue-toolbar';
+import { AuthorDetailPage } from './components/author-detail-page';
+import type { AuthorDetailTab } from './components/author-detail-tabs';
+import { AuthorGrid } from './components/author-grid';
 import { type BookDetailTab } from './components/book-detail-tabs';
 import { BookGrid } from './components/book-grid';
 import { CatalogueStatsCards } from './components/catalogue-stats-cards';
@@ -40,10 +45,16 @@ type CatalogueData = {
   records: CatalogueRecord[];
   references: ReferenceData;
   userEngagementRecords: UserEngagementRecord[];
+  authorBookRecords: CatalogueRecord[];
 };
 
 type BookSortMode = 'title' | 'authorThenTitle' | 'originYearThenTitle';
+type AuthorSortMode = 'name' | 'birthYear' | 'deathYear';
+type AuthorViewMode = 'grid' | 'list';
+type AuthorsPageMode = 'catalogue' | 'detail' | 'manage';
 type SortDirection = 'asc' | 'desc';
+
+const BLOOM_CANON_TAG_NAME = 'bloom canon';
 
 const resourceDescription: Record<Exclude<CatalogueResource, 'books'>, string> = {
   authors: 'Manage author identities, alternate names, and biographical context.',
@@ -123,9 +134,110 @@ const getOriginYearSortValue = (record: CatalogueRecord): number => {
     : Number.POSITIVE_INFINITY;
 };
 
+const getAuthorYearValue = (record: CatalogueRecord, key: 'birthYear' | 'deathYear'): number | null => {
+  const value = record[key];
+  if (typeof value !== 'number' || !Number.isInteger(value)) {
+    return null;
+  }
+
+  return value;
+};
+
+const compareNullableYear = (
+  leftYear: number | null,
+  rightYear: number | null,
+  direction: SortDirection,
+): number => {
+  if (leftYear === null && rightYear === null) {
+    return 0;
+  }
+
+  if (leftYear === null) {
+    return 1;
+  }
+
+  if (rightYear === null) {
+    return -1;
+  }
+
+  const directionFactor = direction === 'asc' ? 1 : -1;
+  return (leftYear - rightYear) * directionFactor;
+};
+
+const getHistoricalPeriod = (record: CatalogueRecord): string => {
+  const birthYear = getAuthorYearValue(record, 'birthYear');
+  const deathYear = getAuthorYearValue(record, 'deathYear');
+  const anchorYear = birthYear ?? deathYear;
+  if (anchorYear === null) {
+    return 'Unknown';
+  }
+
+  if (anchorYear < 500) {
+    return 'Ancient';
+  }
+
+  if (anchorYear < 1500) {
+    return 'Medieval';
+  }
+
+  if (anchorYear < 1800) {
+    return 'Early Modern';
+  }
+
+  if (anchorYear < 1900) {
+    return 'Nineteenth Century';
+  }
+
+  if (anchorYear < 1950) {
+    return 'Early Twentieth Century';
+  }
+
+  return 'Contemporary';
+};
+
 const getSelectedFormatFromQuery = (): string => {
   const query = new URLSearchParams(window.location.search);
   return query.get('format') ?? '';
+};
+
+const getPathSegment = (index: number): string => {
+  const segments = window.location.pathname.split('/').filter(Boolean);
+  return segments[index] ?? '';
+};
+
+const getBookIdFromPath = (): string | null => {
+  if (getPathSegment(0) !== 'books') {
+    return null;
+  }
+
+  const bookId = getPathSegment(1);
+  return bookId && bookId !== 'manage' ? decodeURIComponent(bookId) : null;
+};
+
+const getAuthorsPageModeFromPath = (): AuthorsPageMode => {
+  if (getPathSegment(0) !== 'authors') {
+    return 'catalogue';
+  }
+
+  const secondSegment = getPathSegment(1);
+  if (!secondSegment) {
+    return 'catalogue';
+  }
+
+  if (secondSegment === 'manage') {
+    return 'manage';
+  }
+
+  return 'detail';
+};
+
+const getAuthorIdFromPath = (): string | null => {
+  if (getAuthorsPageModeFromPath() !== 'detail') {
+    return null;
+  }
+
+  const authorId = getPathSegment(1);
+  return authorId ? decodeURIComponent(authorId) : null;
 };
 
 const getBooksScrollContainer = (): HTMLElement | null => {
@@ -163,8 +275,25 @@ const fetchCatalogueData = async (
   options?: { includeFuzzy?: boolean },
 ): Promise<CatalogueData> => {
   const records = await listCatalogueRecords(resource, search, options);
+  if (resource === 'authors') {
+    const authorBookRecords = await listCatalogueRecords('books');
+    const tags = await listCatalogueRecords('tags');
+    const userEngagementRecords = await listUserEngagementRecords();
+    return {
+      records,
+      references: { ...EMPTY_REFERENCES, tags },
+      userEngagementRecords,
+      authorBookRecords,
+    };
+  }
+
   if (resource !== 'books') {
-    return { records, references: EMPTY_REFERENCES, userEngagementRecords: [] };
+    return {
+      records,
+      references: EMPTY_REFERENCES,
+      userEngagementRecords: [],
+      authorBookRecords: [],
+    };
   }
 
   const authors = await listCatalogueRecords('authors');
@@ -172,13 +301,19 @@ const fetchCatalogueData = async (
   const categories = await listCatalogueRecords('categories');
   const tags = await listCatalogueRecords('tags');
   const userEngagementRecords = await listUserEngagementRecords();
-  return { records, references: { authors, publishers, categories, tags }, userEngagementRecords };
+  return {
+    records,
+    references: { authors, publishers, categories, tags },
+    userEngagementRecords,
+    authorBookRecords: [],
+  };
 };
 
 export const CataloguePage = ({ resource }: CataloguePageProps) => {
   const [records, setRecords] = useState<CatalogueRecord[]>([]);
   const [references, setReferences] = useState<ReferenceData>(EMPTY_REFERENCES);
   const [userEngagementRecords, setUserEngagementRecords] = useState<UserEngagementRecord[]>([]);
+  const [authorBookRecords, setAuthorBookRecords] = useState<CatalogueRecord[]>([]);
   const [values, setValues] = useState<Record<string, FormValue>>(() =>
     createEmptyValues(getFields(resource, EMPTY_REFERENCES)),
   );
@@ -189,7 +324,19 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
     return resource === 'books' ? getSelectedFormatFromQuery() : '';
   });
   const [selectedSort, setSelectedSort] = useState<BookSortMode>('authorThenTitle');
+  const [selectedAuthorSort, setSelectedAuthorSort] = useState<AuthorSortMode>('name');
   const [selectedSortDirection, setSelectedSortDirection] = useState<SortDirection>('asc');
+  const [selectedAuthorSortDirection, setSelectedAuthorSortDirection] = useState<SortDirection>('asc');
+  const [selectedAuthorViewMode, setSelectedAuthorViewMode] = useState<AuthorViewMode>('grid');
+  const [selectedNationality, setSelectedNationality] = useState('');
+  const [selectedHistoricalPeriod, setSelectedHistoricalPeriod] = useState('');
+  const [authorsPageMode, setAuthorsPageMode] = useState<AuthorsPageMode>(() => {
+    return resource === 'authors' ? getAuthorsPageModeFromPath() : 'catalogue';
+  });
+  const [selectedAuthorDetailId, setSelectedAuthorDetailId] = useState<string | null>(() => {
+    return resource === 'authors' ? getAuthorIdFromPath() : null;
+  });
+  const [activeAuthorTab, setActiveAuthorTab] = useState<AuthorDetailTab>('My Reading List');
   const [onlyOwned, setOnlyOwned] = useState(false);
   const [includeFuzzy, setIncludeFuzzy] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -199,6 +346,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
   const booksScrollTopRef = useRef<number | null>(null);
 
   const isBooksResource = resource === 'books';
+  const isAuthorsResource = resource === 'authors';
   const isReferenceResource = isReferenceCatalogueResource(resource);
   const fields = useMemo(() => getFields(resource, references), [resource, references]);
   const selectedRecord = useMemo(() => {
@@ -270,6 +418,80 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
 
     return sortedRecords;
   }, [authorSortKeyById, isBooksResource, onlyOwned, records, selectedFormat, selectedSort, selectedSortDirection, userEngagementRecords]);
+  const nationalityOptions = useMemo(() => {
+    if (!isAuthorsResource) {
+      return [];
+    }
+
+    return Array.from(
+      new Set(
+        records
+          .map((record) => getStringField(record, 'nationality').trim())
+          .filter((value) => value.length > 0),
+      ),
+    ).sort((left, right) => left.localeCompare(right));
+  }, [isAuthorsResource, records]);
+  const historicalPeriodOptions = useMemo(() => {
+    if (!isAuthorsResource) {
+      return [];
+    }
+
+    return Array.from(new Set(records.map((record) => getHistoricalPeriod(record)))).sort((left, right) =>
+      left.localeCompare(right),
+    );
+  }, [isAuthorsResource, records]);
+  const filteredAuthorRecords = useMemo(() => {
+    if (!isAuthorsResource) {
+      return records;
+    }
+
+    const nationalityFilteredRecords = selectedNationality
+      ? records.filter((record) => getStringField(record, 'nationality') === selectedNationality)
+      : records;
+    const periodFilteredRecords = selectedHistoricalPeriod
+      ? nationalityFilteredRecords.filter(
+          (record) => getHistoricalPeriod(record) === selectedHistoricalPeriod,
+        )
+      : nationalityFilteredRecords;
+    const sortedRecords = [...periodFilteredRecords];
+    sortedRecords.sort((leftRecord, rightRecord) => {
+      if (selectedAuthorSort === 'birthYear') {
+        const yearCompare = compareNullableYear(
+          getAuthorYearValue(leftRecord, 'birthYear'),
+          getAuthorYearValue(rightRecord, 'birthYear'),
+          selectedAuthorSortDirection,
+        );
+        if (yearCompare !== 0) {
+          return yearCompare;
+        }
+      }
+
+      if (selectedAuthorSort === 'deathYear') {
+        const yearCompare = compareNullableYear(
+          getAuthorYearValue(leftRecord, 'deathYear'),
+          getAuthorYearValue(rightRecord, 'deathYear'),
+          selectedAuthorSortDirection,
+        );
+        if (yearCompare !== 0) {
+          return yearCompare;
+        }
+      }
+
+      const directionFactor = selectedAuthorSortDirection === 'asc' ? 1 : -1;
+      return getAuthorSortKey(leftRecord).localeCompare(getAuthorSortKey(rightRecord), undefined, {
+        sensitivity: 'base',
+      }) * directionFactor;
+    });
+
+    return sortedRecords;
+  }, [
+    isAuthorsResource,
+    records,
+    selectedAuthorSort,
+    selectedAuthorSortDirection,
+    selectedHistoricalPeriod,
+    selectedNationality,
+  ]);
   const categoryLabelById = useMemo(() => {
     return buildRecordLabelById('categories', references.categories);
   }, [references.categories]);
@@ -334,6 +556,67 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
   const wishlistCount = useMemo(() => {
     return userEngagementRecords.filter((record) => record.acquisitionStatus === 'Wishlist').length;
   }, [userEngagementRecords]);
+  const representedAuthorCount = useMemo(() => {
+    if (!isAuthorsResource) {
+      return 0;
+    }
+
+    const representedAuthorIds = new Set(
+      authorBookRecords
+        .flatMap((record) => getStringArrayField(record, 'authorIds'))
+        .filter((authorId) => authorId.length > 0),
+    );
+
+    return records.filter((record) => representedAuthorIds.has(record.id)).length;
+  }, [authorBookRecords, isAuthorsResource, records]);
+  const authorsWithBiographicalDetailsCount = useMemo(() => {
+    if (!isAuthorsResource) {
+      return 0;
+    }
+
+    return records.filter((record) => getStringField(record, 'biography').trim().length > 0).length;
+  }, [isAuthorsResource, records]);
+  const selectedAuthorDetailRecord = useMemo(() => {
+    if (!isAuthorsResource || !selectedAuthorDetailId) {
+      return null;
+    }
+
+    return records.find((record) => record.id === selectedAuthorDetailId) ?? null;
+  }, [isAuthorsResource, records, selectedAuthorDetailId]);
+  const booksForSelectedAuthor = useMemo(() => {
+    if (!selectedAuthorDetailId) {
+      return [];
+    }
+
+    return authorBookRecords.filter((record) => getStringArrayField(record, 'authorIds').includes(selectedAuthorDetailId));
+  }, [authorBookRecords, selectedAuthorDetailId]);
+  const bloomCanonTagId = useMemo(() => {
+    const bloomCanonTag = references.tags.find((tagRecord) => {
+      const name = getStringField(tagRecord, 'name').trim().toLowerCase();
+      const normalizedName = getStringField(tagRecord, 'normalizedName').trim().toLowerCase();
+      return name === BLOOM_CANON_TAG_NAME || normalizedName === BLOOM_CANON_TAG_NAME;
+    });
+
+    return bloomCanonTag?.id ?? null;
+  }, [references.tags]);
+  const myReadingListBookIds = useMemo(() => {
+    if (!bloomCanonTagId) {
+      return new Set<string>();
+    }
+
+    return new Set(
+      booksForSelectedAuthor
+        .filter((record) => getStringArrayField(record, 'tagIds').includes(bloomCanonTagId))
+        .map((record) => record.id),
+    );
+  }, [bloomCanonTagId, booksForSelectedAuthor]);
+  const finishedBookIds = useMemo(() => {
+    return new Set(
+      userEngagementRecords
+        .filter((record) => record.readingStatus === 'Finished')
+        .map((record) => record.bookId),
+    );
+  }, [userEngagementRecords]);
 
   const loadRecords = async (searchValue = '', fuzzy = includeFuzzy) => {
     setLoading(true);
@@ -345,6 +628,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       setRecords(catalogueData.records);
       setReferences(catalogueData.references);
       setUserEngagementRecords(catalogueData.userEngagementRecords);
+      setAuthorBookRecords(catalogueData.authorBookRecords);
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : 'Unable to load records');
     } finally {
@@ -369,6 +653,20 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
     const requestState = { cancelled: false };
     if (resource === 'books') {
       setSelectedFormat(getSelectedFormatFromQuery());
+      const selectedBookId = getBookIdFromPath();
+      setEditingId(selectedBookId);
+      setIsBookEditorVisible(false);
+    } else if (resource === 'authors') {
+      setSelectedFormat('');
+      setSelectedAuthorSort('name');
+      setSelectedAuthorSortDirection('asc');
+      setSelectedAuthorViewMode('grid');
+      setSelectedNationality('');
+      setSelectedHistoricalPeriod('');
+      setAuthorsPageMode(getAuthorsPageModeFromPath());
+      setSelectedAuthorDetailId(getAuthorIdFromPath());
+      setActiveAuthorTab('My Reading List');
+      setEditingId(null);
       setIsBookEditorVisible(false);
     } else {
       setSelectedFormat('');
@@ -381,6 +679,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
         setRecords(catalogueData.records);
         setReferences(catalogueData.references);
         setUserEngagementRecords(catalogueData.userEngagementRecords);
+        setAuthorBookRecords(catalogueData.authorBookRecords);
       })
       .catch((loadError: unknown) => {
         if (requestState.cancelled) return;
@@ -395,7 +694,30 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
     };
   }, [resource]);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      if (resource === 'authors') {
+        setAuthorsPageMode(getAuthorsPageModeFromPath());
+        setSelectedAuthorDetailId(getAuthorIdFromPath());
+        return;
+      }
+
+      if (resource === 'books') {
+        setEditingId(getBookIdFromPath());
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [resource]);
+
   const startCreate = () => {
+    if (isBooksResource) {
+      window.history.pushState({}, '', '/books');
+    }
+
     setEditingId(null);
     setActiveBookTab('Overview');
     setValues(createEmptyValues(fields));
@@ -409,6 +731,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
   const startEdit = (record: CatalogueRecord) => {
     if (isBooksResource) {
       booksScrollTopRef.current = getCurrentBooksScrollTop();
+      window.history.pushState({}, '', `/books/${encodeURIComponent(record.id)}`);
     }
 
     setEditingId(record.id);
@@ -462,6 +785,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
 
   const backToBooks = () => {
     const savedScrollTop = booksScrollTopRef.current;
+    window.history.pushState({}, '', '/books');
     setEditingId(null);
     setActiveBookTab('Overview');
     setIsBookEditorVisible(false);
@@ -478,13 +802,70 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
     });
   };
 
+  const navigateToAuthorsCatalogue = () => {
+    window.history.pushState({}, '', '/authors');
+    setAuthorsPageMode('catalogue');
+    setSelectedAuthorDetailId(null);
+    setActiveAuthorTab('My Reading List');
+  };
+
+  const navigateToAuthorDetail = (record: CatalogueRecord) => {
+    window.history.pushState({}, '', `/authors/${encodeURIComponent(record.id)}`);
+    setAuthorsPageMode('detail');
+    setSelectedAuthorDetailId(record.id);
+    setActiveAuthorTab('My Reading List');
+  };
+
+  const navigateToAuthorsManagement = () => {
+    window.history.pushState({}, '', '/authors/manage');
+    setAuthorsPageMode('manage');
+    setSelectedAuthorDetailId(null);
+    setEditingId(null);
+    setValues(createEmptyValues(fields));
+  };
+
+  const navigateToEditAuthorFromDetail = () => {
+    if (!selectedAuthorDetailRecord) {
+      return;
+    }
+
+    window.history.pushState({}, '', '/authors/manage');
+    setAuthorsPageMode('manage');
+    setSelectedAuthorDetailId(null);
+    startEdit(selectedAuthorDetailRecord);
+  };
+
+  const navigateToBookDetail = (record: CatalogueRecord) => {
+    window.history.pushState({}, '', `/books/${encodeURIComponent(record.id)}`);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  };
+
   const renderEntityForm = () => {
     return (
       <form className="entity-form" onSubmit={submit}>
         <h3>{editingId ? 'Edit' : 'Create'}</h3>
         {fields.map((field) => {
           const value =
-            values[field.key] ?? (field.type === 'multiselect' || field.type === 'list' ? [] : '');
+            values[field.key] ??
+            (field.type === 'multiselect' || field.type === 'list'
+              ? []
+              : field.type === 'checkbox'
+                ? false
+                : '');
+          if (field.type === 'checkbox') {
+            return (
+              <label key={field.key}>
+                <input
+                  type="checkbox"
+                  checked={typeof value === 'boolean' ? value : false}
+                  onChange={(event) =>
+                    setValues((current) => ({ ...current, [field.key]: event.target.checked }))
+                  }
+                />
+                {field.label}
+              </label>
+            );
+          }
           if (field.type === 'textarea') {
             return (
               <label key={field.key}>
@@ -589,7 +970,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
           .join(' ')}
       >
         <h2>{resource[0].toUpperCase() + resource.slice(1)}</h2>
-        {!isBooksResource ? (
+        {!isBooksResource && (!isAuthorsResource || authorsPageMode === 'manage') ? (
           <button type="button" onClick={startCreate}>
             New
           </button>
@@ -669,6 +1050,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
                 setActiveBookTab('Overview');
                 setIsBookEditorVisible(false);
                 booksScrollTopRef.current = null;
+                window.history.pushState({}, '', '/books');
               }}
             />
           ) : (
@@ -685,6 +1067,146 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
               />
             )
           )}
+        </>
+      ) : isAuthorsResource ? (
+        <>
+          {authorsPageMode === 'catalogue' ? (
+            <>
+              <AuthorCatalogueStatsCards
+                totalAuthors={records.length}
+                representedAuthors={representedAuthorCount}
+                authorsWithBiographicalDetails={authorsWithBiographicalDetailsCount}
+              />
+              <AuthorCatalogueToolbar
+                search={search}
+                selectedSort={selectedAuthorSort}
+                selectedSortDirection={selectedAuthorSortDirection}
+                selectedViewMode={selectedAuthorViewMode}
+                selectedNationality={selectedNationality}
+                selectedHistoricalPeriod={selectedHistoricalPeriod}
+                nationalityOptions={nationalityOptions}
+                historicalPeriodOptions={historicalPeriodOptions}
+                onSearchChange={setSearch}
+                onSelectedSortChange={setSelectedAuthorSort}
+                onSelectedSortDirectionChange={setSelectedAuthorSortDirection}
+                onSelectedViewModeChange={setSelectedAuthorViewMode}
+                onSelectedNationalityChange={setSelectedNationality}
+                onSelectedHistoricalPeriodChange={setSelectedHistoricalPeriod}
+                onSearchSubmit={() => {
+                  void loadRecords(search);
+                }}
+                onManageAuthors={navigateToAuthorsManagement}
+              />
+
+              <article className="catalogue-list-panel">
+                {loading ? (
+                  <p>Loading…</p>
+                ) : filteredAuthorRecords.length === 0 ? (
+                  <p>No authors found.</p>
+                ) : (
+                  <AuthorGrid
+                    records={filteredAuthorRecords}
+                    selectedAuthorId={selectedAuthorDetailId}
+                    viewMode={selectedAuthorViewMode}
+                    onSelectAuthor={navigateToAuthorDetail}
+                  />
+                )}
+              </article>
+            </>
+          ) : null}
+          {authorsPageMode === 'detail' ? (
+            loading ? (
+              <p>Loading…</p>
+            ) : (
+              <AuthorDetailPage
+                author={selectedAuthorDetailRecord}
+                activeTab={activeAuthorTab}
+                onChangeTab={setActiveAuthorTab}
+                onBackToAuthors={navigateToAuthorsCatalogue}
+                onEditAuthor={navigateToEditAuthorFromDetail}
+                booksByAuthor={booksForSelectedAuthor}
+                myReadingListBookIds={myReadingListBookIds}
+                finishedBookIds={finishedBookIds}
+                onSelectBook={navigateToBookDetail}
+              />
+            )
+          ) : null}
+          {authorsPageMode === 'manage' ? (
+            <>
+              <div className="catalogue-toolbar">
+                <h3>Author Management</h3>
+                <div className="catalogue-toolbar__controls">
+                  <div className="catalogue-toolbar__controls-row">
+                    <button type="button" onClick={navigateToAuthorsCatalogue}>
+                      Back to Authors Catalogue
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <form
+                className="search-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void loadRecords(search);
+                }}
+              >
+                <input
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search"
+                />
+                <button type="submit">Search</button>
+              </form>
+
+              <div className="catalogue-grid">
+                <article className="catalogue-list-panel">
+                  {loading ? (
+                    <p>Loading…</p>
+                  ) : (
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {records.map((record) => (
+                          <tr key={record.id}>
+                            <td>{getRecordLabel(resource, record)}</td>
+                            <td className="actions">
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  event.stopPropagation();
+                                  startEdit(record);
+                                }}
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  event.stopPropagation();
+                                  void remove(record);
+                                }}
+                              >
+                                Delete
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </article>
+                {renderEntityForm()}
+              </div>
+            </>
+          ) : null}
         </>
       ) : (
         <>
