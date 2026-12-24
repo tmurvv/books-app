@@ -8,6 +8,7 @@ type BookDetailPageProps = {
   selectedBook: CatalogueRecord | null;
   authorNames: string[];
   authorRecords: CatalogueRecord[];
+  publisherName: string;
   categoryNames: string[];
   tagNames: string[];
   activeTab: BookDetailTab;
@@ -121,6 +122,7 @@ export const BookDetailPage = ({
                                  selectedBook,
                                  authorNames,
                                  authorRecords,
+                                 publisherName,
                                  categoryNames,
                                  tagNames,
                                  activeTab,
@@ -214,6 +216,11 @@ export const BookDetailPage = ({
               </div>
 
               <dl className="book-detail-main__meta">
+                <div>
+                  <dt>Publisher</dt>
+                  <dd>{publisherName || '—'}</dd>
+                </div>
+
                 <div>
                   <dt>Primary Format</dt>
                   <dd>{primaryFormat || '—'}</dd>

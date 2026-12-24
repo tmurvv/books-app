@@ -158,10 +158,6 @@ export const ReadingPanel = ({ selectedBook, onSaved }: ReadingPanelProps) => {
     const nextTotal = value === '' ? '' : String(Math.max(1, Math.floor(Number(value))));
     setTotalPages(nextTotal);
 
-    if (nextTotal && pagesRead && Number(pagesRead) > Number(nextTotal)) {
-      setPagesRead(nextTotal);
-    }
-
     setShowSavedConfirmation(false);
     setErrorMessage('');
   };

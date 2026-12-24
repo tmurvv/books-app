@@ -638,6 +638,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
               selectedBook={selectedRecord}
               authorNames={selectedAuthorNames}
               authorRecords={selectedAuthorRecords}
+              publisherName={selectedPublisherName}
               categoryNames={selectedCategoryNames}
               tagNames={selectedTagNames}
               activeTab={activeBookTab}
