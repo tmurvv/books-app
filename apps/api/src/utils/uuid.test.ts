@@ -37,8 +37,8 @@ describe('UUID utilities', () => {
 });
 
 describe('Primary formats', () => {
-  it('has 10 primary formats', () => {
-    expect(PRIMARY_FORMATS).toHaveLength(10);
+  it('has 11 primary formats', () => {
+    expect(PRIMARY_FORMATS).toHaveLength(11);
   });
 
   it('validates correct formats', () => {
@@ -55,7 +55,8 @@ describe('Primary formats', () => {
   });
 
   it('contains expected values', () => {
-    expect(PRIMARY_FORMATS).toContain('Fiction');
+    expect(PRIMARY_FORMATS).toContain('Novels and Novellas');
+    expect(PRIMARY_FORMATS).toContain('Short Stories');
     expect(PRIMARY_FORMATS).toContain('Poetry');
     expect(PRIMARY_FORMATS).toContain('Drama');
     expect(PRIMARY_FORMATS).toContain('Essays & Criticism');
