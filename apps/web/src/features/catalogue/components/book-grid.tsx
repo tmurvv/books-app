@@ -14,7 +14,12 @@ const getImageUrl = (record: CatalogueRecord): string | null => {
   return typeof imageUrl === 'string' && imageUrl.trim().length > 0 ? imageUrl : null;
 };
 
-export const BookGrid = ({ records, authorLabelById, selectedBookId, onSelectBook }: BookGridProps) => {
+export const BookGrid = ({
+  records,
+  authorLabelById,
+  selectedBookId,
+  onSelectBook,
+}: BookGridProps) => {
   const getAuthorNames = (record: CatalogueRecord): string => {
     const authorIds = record.authorIds;
     if (!Array.isArray(authorIds)) {
@@ -24,7 +29,10 @@ export const BookGrid = ({ records, authorLabelById, selectedBookId, onSelectBoo
     return authorIds
       .filter((authorId): authorId is string => typeof authorId === 'string')
       .map((authorId) => authorLabelById.get(authorId))
-      .filter((authorName): authorName is string => typeof authorName === 'string' && authorName.length > 0)
+      .filter(
+        (authorName): authorName is string =>
+          typeof authorName === 'string' && authorName.length > 0,
+      )
       .join(', ');
   };
 

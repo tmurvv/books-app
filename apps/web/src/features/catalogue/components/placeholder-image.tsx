@@ -19,7 +19,9 @@ export const PlaceholderImage = ({
   className,
   loading = 'lazy',
 }: PlaceholderImageProps) => {
-  const [state, setState] = useState<'loading' | 'loaded' | 'error' | 'empty'>(getStateFromSrc(src));
+  const [state, setState] = useState<'loading' | 'loaded' | 'error' | 'empty'>(
+    getStateFromSrc(src),
+  );
   const [resolvedSrc, setResolvedSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -39,7 +41,9 @@ export const PlaceholderImage = ({
       <img className="placeholder-image__fallback" src={placeholderSrc} alt="" aria-hidden="true" />
       {shouldRenderImage ? (
         <img
-          className={['placeholder-image__image', state === 'loaded' ? 'is-loaded' : ''].filter(Boolean).join(' ')}
+          className={['placeholder-image__image', state === 'loaded' ? 'is-loaded' : '']
+            .filter(Boolean)
+            .join(' ')}
           src={resolvedSrc ?? undefined}
           alt={alt}
           loading={loading}

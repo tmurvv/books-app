@@ -15,7 +15,9 @@ const normalizeText = (value: string): string => {
 };
 
 const tokenize = (value: string): string[] => {
-  return normalizeText(value).split(' ').filter((token) => token.length > 0);
+  return normalizeText(value)
+    .split(' ')
+    .filter((token) => token.length > 0);
 };
 
 const levenshteinDistance = (leftValue: string, rightValue: string): number => {
@@ -99,7 +101,11 @@ const getFieldValue = (book: CatalogueDocument, field: (typeof SEARCH_FIELDS)[nu
   return typeof value === 'string' ? value : '';
 };
 
-const getBookFuzzyScore = (book: CatalogueDocument, normalizedQuery: string, queryTokens: string[]): number => {
+const getBookFuzzyScore = (
+  book: CatalogueDocument,
+  normalizedQuery: string,
+  queryTokens: string[],
+): number => {
   let highestScore = 0;
 
   for (const field of SEARCH_FIELDS) {
@@ -129,7 +135,10 @@ const getBookFuzzyScore = (book: CatalogueDocument, normalizedQuery: string, que
   return highestScore;
 };
 
-export const getFuzzyMatchedBooks = (books: CatalogueDocument[], search: string): CatalogueDocument[] => {
+export const getFuzzyMatchedBooks = (
+  books: CatalogueDocument[],
+  search: string,
+): CatalogueDocument[] => {
   const normalizedQuery = normalizeText(search);
   if (!normalizedQuery) {
     return [];

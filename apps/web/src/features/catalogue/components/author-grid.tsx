@@ -29,7 +29,10 @@ const getYearField = (record: CatalogueRecord, key: 'birthYear' | 'deathYear'): 
 
 const isMissingImageMarker = (value: string): boolean => {
   const normalizedValue = value.trim().toLowerCase();
-  return normalizedValue.endsWith('/no_image_available.svg') || normalizedValue.endsWith('no_image_available.svg');
+  return (
+    normalizedValue.endsWith('/no_image_available.svg') ||
+    normalizedValue.endsWith('no_image_available.svg')
+  );
 };
 
 const getAuthorPortraitUrl = (record: CatalogueRecord): string | null => {
@@ -61,7 +64,9 @@ export const AuthorGrid = ({
             <button
               type="button"
               key={record.id}
-              className={['author-list-item', isSelected ? 'is-selected' : ''].filter(Boolean).join(' ')}
+              className={['author-list-item', isSelected ? 'is-selected' : '']
+                .filter(Boolean)
+                .join(' ')}
               onClick={() => onSelectAuthor(record)}
             >
               <div className="author-list-item__portrait">

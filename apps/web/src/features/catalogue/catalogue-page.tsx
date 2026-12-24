@@ -134,7 +134,10 @@ const getOriginYearSortValue = (record: CatalogueRecord): number => {
     : Number.POSITIVE_INFINITY;
 };
 
-const getAuthorYearValue = (record: CatalogueRecord, key: 'birthYear' | 'deathYear'): number | null => {
+const getAuthorYearValue = (
+  record: CatalogueRecord,
+  key: 'birthYear' | 'deathYear',
+): number | null => {
   const value = record[key];
   if (typeof value !== 'number' || !Number.isInteger(value)) {
     return null;
@@ -326,7 +329,8 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
   const [selectedSort, setSelectedSort] = useState<BookSortMode>('authorThenTitle');
   const [selectedAuthorSort, setSelectedAuthorSort] = useState<AuthorSortMode>('name');
   const [selectedSortDirection, setSelectedSortDirection] = useState<SortDirection>('asc');
-  const [selectedAuthorSortDirection, setSelectedAuthorSortDirection] = useState<SortDirection>('asc');
+  const [selectedAuthorSortDirection, setSelectedAuthorSortDirection] =
+    useState<SortDirection>('asc');
   const [selectedAuthorViewMode, setSelectedAuthorViewMode] = useState<AuthorViewMode>('grid');
   const [selectedNationality, setSelectedNationality] = useState('');
   const [selectedHistoricalPeriod, setSelectedHistoricalPeriod] = useState('');
@@ -386,7 +390,9 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       ? records.filter((record) => ownedBookIds.has(record.id))
       : records;
     const formatFilteredRecords = selectedFormat
-      ? ownershipFilteredRecords.filter((record) => getStringField(record, 'primaryFormat') === selectedFormat)
+      ? ownershipFilteredRecords.filter(
+          (record) => getStringField(record, 'primaryFormat') === selectedFormat,
+        )
       : ownershipFilteredRecords;
     const sortedRecords = [...formatFilteredRecords];
 
@@ -399,7 +405,9 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
         const rightAuthorId = getStringArrayField(rightRecord, 'authorIds')[0];
         const leftAuthor = leftAuthorId ? (authorSortKeyById.get(leftAuthorId) ?? '') : '';
         const rightAuthor = rightAuthorId ? (authorSortKeyById.get(rightAuthorId) ?? '') : '';
-        const authorCompare = leftAuthor.localeCompare(rightAuthor, undefined, { sensitivity: 'base' });
+        const authorCompare = leftAuthor.localeCompare(rightAuthor, undefined, {
+          sensitivity: 'base',
+        });
         if (authorCompare !== 0) {
           return authorCompare * directionFactor;
         }
@@ -413,11 +421,22 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
         }
       }
 
-      return leftTitle.localeCompare(rightTitle, undefined, { sensitivity: 'base' }) * directionFactor;
+      return (
+        leftTitle.localeCompare(rightTitle, undefined, { sensitivity: 'base' }) * directionFactor
+      );
     });
 
     return sortedRecords;
-  }, [authorSortKeyById, isBooksResource, onlyOwned, records, selectedFormat, selectedSort, selectedSortDirection, userEngagementRecords]);
+  }, [
+    authorSortKeyById,
+    isBooksResource,
+    onlyOwned,
+    records,
+    selectedFormat,
+    selectedSort,
+    selectedSortDirection,
+    userEngagementRecords,
+  ]);
   const nationalityOptions = useMemo(() => {
     if (!isAuthorsResource) {
       return [];
@@ -436,8 +455,8 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       return [];
     }
 
-    return Array.from(new Set(records.map((record) => getHistoricalPeriod(record)))).sort((left, right) =>
-      left.localeCompare(right),
+    return Array.from(new Set(records.map((record) => getHistoricalPeriod(record)))).sort(
+      (left, right) => left.localeCompare(right),
     );
   }, [isAuthorsResource, records]);
   const filteredAuthorRecords = useMemo(() => {
@@ -478,9 +497,11 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       }
 
       const directionFactor = selectedAuthorSortDirection === 'asc' ? 1 : -1;
-      return getAuthorSortKey(leftRecord).localeCompare(getAuthorSortKey(rightRecord), undefined, {
-        sensitivity: 'base',
-      }) * directionFactor;
+      return (
+        getAuthorSortKey(leftRecord).localeCompare(getAuthorSortKey(rightRecord), undefined, {
+          sensitivity: 'base',
+        }) * directionFactor
+      );
     });
 
     return sortedRecords;
@@ -511,9 +532,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
 
     const authorIds = getStringArrayField(selectedRecord, 'authorIds');
 
-    return references.authors.filter((author) =>
-        authorIds.includes(author.id)
-    );
+    return references.authors.filter((author) => authorIds.includes(author.id));
   }, [selectedRecord, references.authors]);
   const selectedCategoryNames = useMemo(() => {
     if (!selectedRecord) {
@@ -545,7 +564,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
     }
 
     const publisherId = selectedRecord.publisherId;
-    return typeof publisherId === 'string' ? publisherLabelById.get(publisherId) ?? '' : '';
+    return typeof publisherId === 'string' ? (publisherLabelById.get(publisherId) ?? '') : '';
   }, [selectedRecord, publisherLabelById]);
   const ownedCount = useMemo(() => {
     return userEngagementRecords.filter((record) => record.acquisitionStatus === 'Owned').length;
@@ -588,7 +607,9 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       return [];
     }
 
-    return authorBookRecords.filter((record) => getStringArrayField(record, 'authorIds').includes(selectedAuthorDetailId));
+    return authorBookRecords.filter((record) =>
+      getStringArrayField(record, 'authorIds').includes(selectedAuthorDetailId),
+    );
   }, [authorBookRecords, selectedAuthorDetailId]);
   const bloomCanonTagId = useMemo(() => {
     const bloomCanonTag = references.tags.find((tagRecord) => {
@@ -962,10 +983,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
   return (
     <section className="catalogue-page">
       <div
-        className={[
-          'page-heading',
-          isBooksResource ? 'page-heading--books' : '',
-        ]
+        className={['page-heading', isBooksResource ? 'page-heading--books' : '']
           .filter(Boolean)
           .join(' ')}
       >
@@ -1053,19 +1071,17 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
                 window.history.pushState({}, '', '/books');
               }}
             />
+          ) : loading ? (
+            <p>Loading…</p>
+          ) : filteredBookRecords.length === 0 ? (
+            <p>{selectedFormat ? `No books found for ${selectedFormat}.` : 'No books found.'}</p>
           ) : (
-            loading ? (
-              <p>Loading…</p>
-            ) : filteredBookRecords.length === 0 ? (
-              <p>{selectedFormat ? `No books found for ${selectedFormat}.` : 'No books found.'}</p>
-            ) : (
-              <BookGrid
-                records={filteredBookRecords}
-                authorLabelById={authorLabelById}
-                selectedBookId={editingId}
-                onSelectBook={startEdit}
-              />
-            )
+            <BookGrid
+              records={filteredBookRecords}
+              authorLabelById={authorLabelById}
+              selectedBookId={editingId}
+              onSelectBook={startEdit}
+            />
           )}
         </>
       ) : isAuthorsResource ? (

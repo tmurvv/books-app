@@ -11,7 +11,14 @@ type UserEngagementPayload = {
 };
 
 const READING_STATUSES = ['Not Started', 'Reading', 'Paused', 'Finished'] as const;
-const ACQUISITION_STATUSES = ['Not Yet', 'Owned', 'Borrowed', 'Wishlist', 'No', 'Not Interested'] as const;
+const ACQUISITION_STATUSES = [
+  'Not Yet',
+  'Owned',
+  'Borrowed',
+  'Wishlist',
+  'No',
+  'Not Interested',
+] as const;
 
 const requireRecord = (value: unknown): Record<string, unknown> => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {

@@ -16,7 +16,11 @@ export const AuthorDetailTabs = ({ activeTab, onChangeTab }: AuthorDetailTabsPro
   };
 
   return (
-    <div className="book-detail-tabs author-detail-tabs" role="tablist" aria-label="Author detail sections">
+    <div
+      className="book-detail-tabs author-detail-tabs"
+      role="tablist"
+      aria-label="Author detail sections"
+    >
       {authorDetailTabItems.map((tab) => {
         const Icon = iconByTab[tab];
 

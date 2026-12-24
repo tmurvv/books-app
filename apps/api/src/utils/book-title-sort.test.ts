@@ -22,7 +22,9 @@ describe('buildBookTitleSortKey', () => {
   });
 
   it('does not move words that appear later in the title', () => {
-    expect(buildBookTitleSortKey('Love in the Time of Cholera')).toBe('Love in the Time of Cholera');
+    expect(buildBookTitleSortKey('Love in the Time of Cholera')).toBe(
+      'Love in the Time of Cholera',
+    );
   });
 });
 

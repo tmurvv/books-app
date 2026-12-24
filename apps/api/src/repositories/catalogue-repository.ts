@@ -46,11 +46,7 @@ const findMatchingAuthorIds = async (search: string): Promise<string[]> => {
             input: {
               $trim: {
                 input: {
-                  $concat: [
-                    { $ifNull: ['$firstName', ''] },
-                    ' ',
-                    { $ifNull: ['$lastName', ''] },
-                  ],
+                  $concat: [{ $ifNull: ['$firstName', ''] }, ' ', { $ifNull: ['$lastName', ''] }],
                 },
               },
             },
@@ -65,11 +61,7 @@ const findMatchingAuthorIds = async (search: string): Promise<string[]> => {
             input: {
               $trim: {
                 input: {
-                  $concat: [
-                    { $ifNull: ['$lastName', ''] },
-                    ' ',
-                    { $ifNull: ['$firstName', ''] },
-                  ],
+                  $concat: [{ $ifNull: ['$lastName', ''] }, ' ', { $ifNull: ['$firstName', ''] }],
                 },
               },
             },
@@ -115,7 +107,9 @@ export const listCatalogueDocuments = async (
               ],
             }
           : filter;
-      const regexMatchedBooks = await collection.find(booksFilter, { projection: { _id: 0 } }).toArray();
+      const regexMatchedBooks = await collection
+        .find(booksFilter, { projection: { _id: 0 } })
+        .toArray();
       if (regexMatchedBooks.length > 0) {
         return regexMatchedBooks.sort(compareBooksByTitle);
       }

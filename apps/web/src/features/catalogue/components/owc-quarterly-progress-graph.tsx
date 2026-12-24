@@ -216,13 +216,17 @@ const buildQuarterlyProgressData = (
     totalBloomCanonBooks,
   );
 
-  const summaryQuarterNumbers = Array.from(finishedQuarterCounts.keys()).sort((left, right) => left - right);
+  const summaryQuarterNumbers = Array.from(finishedQuarterCounts.keys()).sort(
+    (left, right) => left - right,
+  );
   if (summaryQuarterNumbers.length === 0) {
     return { chartPoints, summaryPoints: [] };
   }
 
   const summaryStartQuarter = numberToQuarterKey(summaryQuarterNumbers[0]!);
-  const summaryEndQuarter = numberToQuarterKey(summaryQuarterNumbers[summaryQuarterNumbers.length - 1]!);
+  const summaryEndQuarter = numberToQuarterKey(
+    summaryQuarterNumbers[summaryQuarterNumbers.length - 1]!,
+  );
   const summaryPoints = buildQuarterPoints(
     summaryStartQuarter,
     summaryEndQuarter,
@@ -264,7 +268,8 @@ const buildFormatPoints = (
 
   return Array.from(countsByFormat.entries())
     .map(([formatName, counts]) => {
-      const finishedPercent = counts.totalCount > 0 ? (counts.finishedCount / counts.totalCount) * 100 : 0;
+      const finishedPercent =
+        counts.totalCount > 0 ? (counts.finishedCount / counts.totalCount) * 100 : 0;
       return {
         key: formatName.toLowerCase(),
         formatName,
@@ -286,9 +291,7 @@ const getPathD = (points: Array<{ x: number; y: number }>): string => {
     return '';
   }
 
-  return points
-    .map((point, index) => `${index === 0 ? 'M' : 'L'}${point.x},${point.y}`)
-    .join(' ');
+  return points.map((point, index) => `${index === 0 ? 'M' : 'L'}${point.x},${point.y}`).join(' ');
 };
 
 export const OwcQuarterlyProgressGraph = ({ onSelectFormat }: OwcQuarterlyProgressGraphProps) => {
@@ -404,9 +407,7 @@ export const OwcQuarterlyProgressGraph = ({ onSelectFormat }: OwcQuarterlyProgre
       }
 
       const safeCount = Math.max(count, 1);
-      return (
-        paddingTop + (1 - Math.log10(safeCount) / Math.log10(maxCount)) * plotHeight
-      );
+      return paddingTop + (1 - Math.log10(safeCount) / Math.log10(maxCount)) * plotHeight;
     };
 
     const bars = formatPoints.map((point, index) => {
@@ -565,16 +566,11 @@ export const OwcQuarterlyProgressGraph = ({ onSelectFormat }: OwcQuarterlyProgre
                           y={-20}
                           rx="4"
                           ry="4"
-                          width={(tooltipText.length * 6.4) + 16}
+                          width={tooltipText.length * 6.4 + 16}
                           height="18"
                           className="owc-graph-tooltip-bg"
                         />
-                        <text
-                          x="0"
-                          y={-8}
-                          className="owc-graph-tooltip-text"
-                          textAnchor="middle"
-                        >
+                        <text x="0" y={-8} className="owc-graph-tooltip-text" textAnchor="middle">
                           {tooltipText}
                         </text>
                       </g>
@@ -601,11 +597,10 @@ export const OwcQuarterlyProgressGraph = ({ onSelectFormat }: OwcQuarterlyProgre
                 {summaryPoints
                   .filter((point) => point.finishedCount > 0)
                   .map((point) => (
-                  <p key={point.key}>
-                    <strong>{point.label}:</strong>{' '}
-                    {point.percentRead.toFixed(1)}% ({point.cumulativeFinishedCount} finished, +
-                    {point.finishedCount} this quarter)
-                  </p>
+                    <p key={point.key}>
+                      <strong>{point.label}:</strong> {point.percentRead.toFixed(1)}% (
+                      {point.cumulativeFinishedCount} finished, +{point.finishedCount} this quarter)
+                    </p>
                   ))}
               </div>
             ) : null}
@@ -636,7 +631,9 @@ export const OwcQuarterlyProgressGraph = ({ onSelectFormat }: OwcQuarterlyProgre
 
         {loading ? <p>Loading…</p> : null}
         {!loading && error ? <p className="error">{error}</p> : null}
-        {!loading && !error && !formatChartModel ? <p>No Bloom Canon format data available.</p> : null}
+        {!loading && !error && !formatChartModel ? (
+          <p>No Bloom Canon format data available.</p>
+        ) : null}
 
         {!loading && !error && formatChartModel ? (
           <div

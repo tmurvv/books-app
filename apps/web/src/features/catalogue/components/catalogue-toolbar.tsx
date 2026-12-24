@@ -72,10 +72,7 @@ export const CatalogueToolbar = ({
             Books I Own
             <button
               type="button"
-              className={[
-                'catalogue-toolbar__toggle-switch',
-                onlyOwned ? 'is-on' : '',
-              ]
+              className={['catalogue-toolbar__toggle-switch', onlyOwned ? 'is-on' : '']
                 .filter(Boolean)
                 .join(' ')}
               role="switch"
@@ -90,10 +87,7 @@ export const CatalogueToolbar = ({
             Include fuzzy matches
             <button
               type="button"
-              className={[
-                'catalogue-toolbar__toggle-switch',
-                includeFuzzy ? 'is-on' : '',
-              ]
+              className={['catalogue-toolbar__toggle-switch', includeFuzzy ? 'is-on' : '']
                 .filter(Boolean)
                 .join(' ')}
               role="switch"

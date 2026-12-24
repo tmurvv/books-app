@@ -614,7 +614,9 @@ section {
   border-radius: 999px;
   background: #e8dcc5;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
 }
 
 .catalogue-toolbar__toggle-switch.is-on {
@@ -992,8 +994,7 @@ section {
   border-color: #d7c4a4;
   background:
     radial-gradient(circle at 0% 0%, rgb(173 144 88 / 10%), transparent 34%),
-    radial-gradient(circle at 100% 100%, rgb(173 144 88 / 8%), transparent 32%),
-    #f7f0e4;
+    radial-gradient(circle at 100% 100%, rgb(173 144 88 / 8%), transparent 32%), #f7f0e4;
 }
 
 .author-detail-hero {
@@ -1714,7 +1715,9 @@ th {
   border: 3px double var(--color-antique-gold);
   border-radius: 14px;
   background: linear-gradient(145deg, #fbf6ec, #f1e6d3);
-  box-shadow: 0 3px 10px rgb(56 43 35 / 9%), inset 0 0 0 4px rgb(173 144 88 / 7%);
+  box-shadow:
+    0 3px 10px rgb(56 43 35 / 9%),
+    inset 0 0 0 4px rgb(173 144 88 / 7%);
 }
 
 .reading-panel__heading {
@@ -1867,7 +1870,9 @@ th {
   border-radius: 999px;
   background: #e8dcc5;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
 }
 
 .reading-panel__toggle-switch.is-on {

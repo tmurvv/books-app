@@ -40,7 +40,9 @@ export const getUserEngagementByBookId = async (
 };
 
 export const listUserEngagement = async (): Promise<UserEngagementDocument[]> => {
-  return userEngagementCollection().find({}, { projection: { _id: 0 } }).toArray();
+  return userEngagementCollection()
+    .find({}, { projection: { _id: 0 } })
+    .toArray();
 };
 
 export const upsertUserEngagementByBookId = async (

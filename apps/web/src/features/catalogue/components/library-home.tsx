@@ -62,8 +62,8 @@ export const LibraryHome = ({ onNavigate }: LibraryHomeProps) => {
         <article className="library-home-panel">
           <h3>Reading Progress</h3>
           <p>
-            Reading progress and acquisition status will appear here once userEngagement records
-            are added.
+            Reading progress and acquisition status will appear here once userEngagement records are
+            added.
           </p>
           <div className="reading-placeholder-list">
             <p>Reading: 0</p>

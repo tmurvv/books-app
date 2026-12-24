@@ -78,7 +78,10 @@ const getHistoricalPeriod = (record: CatalogueRecord): string => {
 
 const isMissingImageMarker = (value: string): boolean => {
   const normalizedValue = value.trim().toLowerCase();
-  return normalizedValue.endsWith('/no_image_available.svg') || normalizedValue.endsWith('no_image_available.svg');
+  return (
+    normalizedValue.endsWith('/no_image_available.svg') ||
+    normalizedValue.endsWith('no_image_available.svg')
+  );
 };
 
 const getAuthorPortraitUrl = (author: CatalogueRecord): string | null => {
@@ -243,7 +246,9 @@ const renderCompleteWorks = (
           {renderReadingListRows(otherBooks, finishedBookIds, authorName, onSelectBook)}
         </>
       ) : null}
-      {booksByAuthor.length === 0 ? <p>No books by this author are currently in the catalogue.</p> : null}
+      {booksByAuthor.length === 0 ? (
+        <p>No books by this author are currently in the catalogue.</p>
+      ) : null}
     </article>
   );
 };

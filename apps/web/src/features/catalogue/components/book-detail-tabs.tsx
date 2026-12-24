@@ -1,4 +1,9 @@
-export const bookDetailTabItems = ['Overview', 'My Notes', 'Discussions', 'Journal Entries'] as const;
+export const bookDetailTabItems = [
+  'Overview',
+  'My Notes',
+  'Discussions',
+  'Journal Entries',
+] as const;
 export type BookDetailTab = (typeof bookDetailTabItems)[number];
 
 type BookDetailTabsProps = {
