@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type WheelEvent } from 'react';
 import {
   createCatalogueRecord,
   deleteCatalogueRecord,
@@ -17,6 +17,7 @@ import {
   recordToFormValues,
   type FormValue,
   type ReferenceData,
+  type SelectOption,
 } from './catalogue-config';
 import { BookDetailPage } from './components/book-detail-page';
 import { AuthorCatalogueStatsCards } from './components/author-catalogue-stats-cards';
@@ -48,11 +49,19 @@ type CatalogueData = {
   authorBookRecords: CatalogueRecord[];
 };
 
-type BookSortMode = 'title' | 'authorThenTitle' | 'originYearThenTitle';
-type AuthorSortMode = 'name' | 'birthYear' | 'deathYear';
+type BookSortMode = 'title' | 'authorThenTitle' | 'originYearThenTitle' | 'random';
+type AuthorSortMode = 'name' | 'birthYear' | 'deathYear' | 'random';
 type AuthorViewMode = 'grid' | 'list';
 type AuthorsPageMode = 'catalogue' | 'detail' | 'manage';
 type SortDirection = 'asc' | 'desc';
+type HistoricalPeriod =
+  | 'Ancient'
+  | 'Medieval'
+  | 'Early Modern'
+  | 'Nineteenth Century'
+  | 'Early Twentieth Century'
+  | 'Contemporary'
+  | 'Unknown';
 
 const BLOOM_CANON_TAG_NAME = 'bloom canon';
 
@@ -83,6 +92,37 @@ const getStringValues = (value: FormValue): string[] => {
   }
 
   return value.filter((item): item is string => typeof item === 'string');
+};
+
+const preventNumberInputWheelEdit = (event: WheelEvent<HTMLInputElement>) => {
+  event.currentTarget.blur();
+};
+
+const normalizeForSearch = (value: string): string => {
+  return value.trim().toLocaleLowerCase();
+};
+
+const getFilteredSelectOptions = (
+  options: SelectOption[] | undefined,
+  searchValue: string,
+  selectedValues: string[],
+): SelectOption[] => {
+  if (!options) {
+    return [];
+  }
+
+  const normalizedSearchValue = normalizeForSearch(searchValue);
+  if (!normalizedSearchValue) {
+    return options;
+  }
+
+  return options.filter((option) => {
+    if (selectedValues.includes(option.value)) {
+      return true;
+    }
+
+    return normalizeForSearch(option.label).includes(normalizedSearchValue);
+  });
 };
 
 const getStringArrayField = (record: CatalogueRecord, key: string): string[] => {
@@ -127,11 +167,9 @@ const getAuthorSortKey = (authorRecord: CatalogueRecord): string => {
   return `${lastName}, ${firstName}`;
 };
 
-const getOriginYearSortValue = (record: CatalogueRecord): number => {
+const getOriginYearValue = (record: CatalogueRecord): number | null => {
   const originYear = record.originYear;
-  return typeof originYear === 'number' && Number.isInteger(originYear)
-    ? originYear
-    : Number.POSITIVE_INFINITY;
+  return typeof originYear === 'number' && Number.isInteger(originYear) ? originYear : null;
 };
 
 const getAuthorYearValue = (
@@ -196,6 +234,40 @@ const getHistoricalPeriod = (record: CatalogueRecord): string => {
   }
 
   return 'Contemporary';
+};
+
+const HISTORICAL_PERIOD_ORDER: HistoricalPeriod[] = [
+  'Ancient',
+  'Medieval',
+  'Early Modern',
+  'Nineteenth Century',
+  'Early Twentieth Century',
+  'Contemporary',
+  'Unknown',
+];
+
+const sortHistoricalPeriods = (periods: string[]): string[] => {
+  const indexByPeriod = new Map(HISTORICAL_PERIOD_ORDER.map((period, index) => [period, index]));
+  return [...periods].sort((left, right) => {
+    const leftIndex = indexByPeriod.get(left);
+    const rightIndex = indexByPeriod.get(right);
+    if (typeof leftIndex === 'number' && typeof rightIndex === 'number') {
+      return leftIndex - rightIndex;
+    }
+
+    return left.localeCompare(right);
+  });
+};
+
+const getRandomSortValue = (id: string, seed: number): number => {
+  const value = `${seed}:${id}`;
+  let hash = 2166136261;
+  for (const char of value) {
+    hash ^= char.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  return hash >>> 0;
 };
 
 const getSelectedFormatFromQuery = (): string => {
@@ -320,20 +392,27 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
   const [values, setValues] = useState<Record<string, FormValue>>(() =>
     createEmptyValues(getFields(resource, EMPTY_REFERENCES)),
   );
+  const [multiSelectSearchByField, setMultiSelectSearchByField] = useState<Record<string, string>>(
+    {},
+  );
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isBookEditorVisible, setIsBookEditorVisible] = useState(false);
   const [search, setSearch] = useState('');
   const [selectedFormat, setSelectedFormat] = useState(() => {
     return resource === 'books' ? getSelectedFormatFromQuery() : '';
   });
-  const [selectedSort, setSelectedSort] = useState<BookSortMode>('authorThenTitle');
-  const [selectedAuthorSort, setSelectedAuthorSort] = useState<AuthorSortMode>('name');
+  const [selectedSort, setSelectedSort] = useState<BookSortMode>('random');
+  const [selectedAuthorSort, setSelectedAuthorSort] = useState<AuthorSortMode>('random');
+  const [bookRandomSeed, setBookRandomSeed] = useState(() => Math.random());
+  const [authorRandomSeed, setAuthorRandomSeed] = useState(() => Math.random());
   const [selectedSortDirection, setSelectedSortDirection] = useState<SortDirection>('asc');
   const [selectedAuthorSortDirection, setSelectedAuthorSortDirection] =
     useState<SortDirection>('asc');
   const [selectedAuthorViewMode, setSelectedAuthorViewMode] = useState<AuthorViewMode>('grid');
   const [selectedNationality, setSelectedNationality] = useState('');
   const [selectedHistoricalPeriod, setSelectedHistoricalPeriod] = useState('');
+  const [selectedBookCategory, setSelectedBookCategory] = useState('');
+  const [selectedBookHistoricalPeriod, setSelectedBookHistoricalPeriod] = useState('');
   const [authorsPageMode, setAuthorsPageMode] = useState<AuthorsPageMode>(() => {
     return resource === 'authors' ? getAuthorsPageModeFromPath() : 'catalogue';
   });
@@ -342,12 +421,27 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
   });
   const [activeAuthorTab, setActiveAuthorTab] = useState<AuthorDetailTab>('My Reading List');
   const [onlyOwned, setOnlyOwned] = useState(false);
+  const [onlyWishlist, setOnlyWishlist] = useState(false);
   const [includeFuzzy, setIncludeFuzzy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [activeBookTab, setActiveBookTab] = useState<BookDetailTab>('Overview');
   const booksScrollTopRef = useRef<number | null>(null);
+
+  const handleBookSortChange = (nextSort: BookSortMode) => {
+    setSelectedSort(nextSort);
+    if (nextSort === 'random') {
+      setBookRandomSeed(Math.random());
+    }
+  };
+
+  const handleAuthorSortChange = (nextSort: AuthorSortMode) => {
+    setSelectedAuthorSort(nextSort);
+    if (nextSort === 'random') {
+      setAuthorRandomSeed(Math.random());
+    }
+  };
 
   const isBooksResource = resource === 'books';
   const isAuthorsResource = resource === 'authors';
@@ -376,6 +470,37 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       return sortKeyById;
     }, new Map<string, string>());
   }, [references.authors]);
+  const authorById = useMemo(() => {
+    return references.authors.reduce<Map<string, CatalogueRecord>>((recordsById, authorRecord) => {
+      recordsById.set(authorRecord.id, authorRecord);
+      return recordsById;
+    }, new Map<string, CatalogueRecord>());
+  }, [references.authors]);
+  const categoryLabelById = useMemo(() => {
+    return buildRecordLabelById('categories', references.categories);
+  }, [references.categories]);
+  const bookCategoryOptions = useMemo(() => {
+    if (!isBooksResource) {
+      return [];
+    }
+
+    return Array.from(
+      new Set(
+        references.categories
+          .map((record) => getStringField(record, 'name').trim())
+          .filter((value) => value.length > 0),
+      ),
+    ).sort((left, right) => left.localeCompare(right));
+  }, [isBooksResource, references.categories]);
+  const bookHistoricalPeriodOptions = useMemo(() => {
+    if (!isBooksResource) {
+      return [];
+    }
+
+    return sortHistoricalPeriods(
+      Array.from(new Set(references.authors.map((record) => getHistoricalPeriod(record)))),
+    );
+  }, [isBooksResource, references.authors]);
   const filteredBookRecords = useMemo(() => {
     if (!isBooksResource) {
       return records;
@@ -386,17 +511,60 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
         .filter((record) => record.acquisitionStatus === 'Owned')
         .map((record) => record.bookId),
     );
-    const ownershipFilteredRecords = onlyOwned
-      ? records.filter((record) => ownedBookIds.has(record.id))
-      : records;
+    const wishlistBookIds = new Set(
+      userEngagementRecords
+        .filter((record) => record.acquisitionStatus === 'Wishlist')
+        .map((record) => record.bookId),
+    );
+    const ownershipFilteredRecords =
+      onlyOwned || onlyWishlist
+        ? records.filter((record) => {
+            if (onlyOwned && onlyWishlist) {
+              return ownedBookIds.has(record.id) || wishlistBookIds.has(record.id);
+            }
+
+            if (onlyOwned) {
+              return ownedBookIds.has(record.id);
+            }
+
+            return wishlistBookIds.has(record.id);
+          })
+        : records;
     const formatFilteredRecords = selectedFormat
       ? ownershipFilteredRecords.filter(
           (record) => getStringField(record, 'primaryFormat') === selectedFormat,
         )
       : ownershipFilteredRecords;
-    const sortedRecords = [...formatFilteredRecords];
+    const categoryFilteredRecords = selectedBookCategory
+      ? formatFilteredRecords.filter((record) => {
+          const categoryIds = getStringArrayField(record, 'secondaryCategoryIds');
+          return categoryIds.some((categoryId) => {
+            return (categoryLabelById.get(categoryId) ?? '') === selectedBookCategory;
+          });
+        })
+      : formatFilteredRecords;
+    const periodFilteredRecords = selectedBookHistoricalPeriod
+      ? categoryFilteredRecords.filter((record) => {
+          const authorIds = getStringArrayField(record, 'authorIds');
+          return authorIds.some((authorId) => {
+            const authorRecord = authorById.get(authorId);
+            return (
+              typeof authorRecord !== 'undefined' &&
+              getHistoricalPeriod(authorRecord) === selectedBookHistoricalPeriod
+            );
+          });
+        })
+      : categoryFilteredRecords;
+    const sortedRecords = [...periodFilteredRecords];
 
     sortedRecords.sort((leftRecord, rightRecord) => {
+      if (selectedSort === 'random') {
+        return (
+          getRandomSortValue(leftRecord.id, bookRandomSeed) -
+          getRandomSortValue(rightRecord.id, bookRandomSeed)
+        );
+      }
+
       const directionFactor = selectedSortDirection === 'asc' ? 1 : -1;
       const leftTitle = formatBookTitleForDisplay(getStringField(leftRecord, 'title'));
       const rightTitle = formatBookTitleForDisplay(getStringField(rightRecord, 'title'));
@@ -414,10 +582,13 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       }
 
       if (selectedSort === 'originYearThenTitle') {
-        const leftOriginYear = getOriginYearSortValue(leftRecord);
-        const rightOriginYear = getOriginYearSortValue(rightRecord);
-        if (leftOriginYear !== rightOriginYear) {
-          return (leftOriginYear - rightOriginYear) * directionFactor;
+        const yearCompare = compareNullableYear(
+          getOriginYearValue(leftRecord),
+          getOriginYearValue(rightRecord),
+          selectedSortDirection,
+        );
+        if (yearCompare !== 0) {
+          return yearCompare;
         }
       }
 
@@ -428,13 +599,19 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
 
     return sortedRecords;
   }, [
+    authorById,
     authorSortKeyById,
+    categoryLabelById,
     isBooksResource,
+    bookRandomSeed,
     onlyOwned,
+    onlyWishlist,
     records,
     selectedFormat,
+    selectedBookHistoricalPeriod,
     selectedSort,
     selectedSortDirection,
+    selectedBookCategory,
     userEngagementRecords,
   ]);
   const nationalityOptions = useMemo(() => {
@@ -455,9 +632,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       return [];
     }
 
-    return Array.from(new Set(records.map((record) => getHistoricalPeriod(record)))).sort(
-      (left, right) => left.localeCompare(right),
-    );
+    return sortHistoricalPeriods(Array.from(new Set(records.map((record) => getHistoricalPeriod(record)))));
   }, [isAuthorsResource, records]);
   const filteredAuthorRecords = useMemo(() => {
     if (!isAuthorsResource) {
@@ -474,6 +649,13 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       : nationalityFilteredRecords;
     const sortedRecords = [...periodFilteredRecords];
     sortedRecords.sort((leftRecord, rightRecord) => {
+      if (selectedAuthorSort === 'random') {
+        return (
+          getRandomSortValue(leftRecord.id, authorRandomSeed) -
+          getRandomSortValue(rightRecord.id, authorRandomSeed)
+        );
+      }
+
       if (selectedAuthorSort === 'birthYear') {
         const yearCompare = compareNullableYear(
           getAuthorYearValue(leftRecord, 'birthYear'),
@@ -508,14 +690,12 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
   }, [
     isAuthorsResource,
     records,
+    authorRandomSeed,
     selectedAuthorSort,
     selectedAuthorSortDirection,
     selectedHistoricalPeriod,
     selectedNationality,
   ]);
-  const categoryLabelById = useMemo(() => {
-    return buildRecordLabelById('categories', references.categories);
-  }, [references.categories]);
   const selectedAuthorNames = useMemo(() => {
     if (!selectedRecord) {
       return [];
@@ -679,7 +859,8 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
       setIsBookEditorVisible(false);
     } else if (resource === 'authors') {
       setSelectedFormat('');
-      setSelectedAuthorSort('name');
+      setSelectedAuthorSort('random');
+      setAuthorRandomSeed(Math.random());
       setSelectedAuthorSortDirection('asc');
       setSelectedAuthorViewMode('grid');
       setSelectedNationality('');
@@ -742,6 +923,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
     setEditingId(null);
     setActiveBookTab('Overview');
     setValues(createEmptyValues(fields));
+    setMultiSelectSearchByField({});
     booksScrollTopRef.current = null;
     if (isBooksResource) {
       setIsBookEditorVisible(true);
@@ -758,6 +940,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
     setEditingId(record.id);
     setActiveBookTab('Overview');
     setValues(recordToFormValues(record, fields));
+    setMultiSelectSearchByField({});
     setIsBookEditorVisible(false);
     setError('');
   };
@@ -775,7 +958,13 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
         await createCatalogueRecord(resource, payload);
       }
       await loadRecords(search);
-      if (savedEditingId && isBooksResource) {
+      if (savedEditingId && isAuthorsResource) {
+        window.history.pushState({}, '', `/authors/${encodeURIComponent(savedEditingId)}`);
+        setAuthorsPageMode('detail');
+        setSelectedAuthorDetailId(savedEditingId);
+        setActiveAuthorTab('My Reading List');
+        setEditingId(null);
+      } else if (savedEditingId && isBooksResource) {
         setEditingId(savedEditingId);
         setIsBookEditorVisible(false);
       } else {
@@ -789,6 +978,13 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
     } finally {
       setSaving(false);
     }
+  };
+
+  const resetBooksSelectionState = () => {
+    setEditingId(null);
+    setActiveBookTab('Overview');
+    setIsBookEditorVisible(false);
+    booksScrollTopRef.current = null;
   };
 
   const remove = async (record: CatalogueRecord): Promise<boolean> => {
@@ -875,15 +1071,16 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
                 : '');
           if (field.type === 'checkbox') {
             return (
-              <label key={field.key}>
+              <label key={field.key} className="entity-form__toggle-row">
+                <span className="entity-form__toggle-label">{field.label}</span>
                 <input
+                  className="entity-form__toggle-input"
                   type="checkbox"
                   checked={typeof value === 'boolean' ? value : false}
                   onChange={(event) =>
                     setValues((current) => ({ ...current, [field.key]: event.target.checked }))
                   }
                 />
-                {field.label}
               </label>
             );
           }
@@ -902,11 +1099,35 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
             );
           }
           if (field.type === 'select' || field.type === 'multiselect') {
+            const selectedValues = field.type === 'multiselect' ? getStringValues(value) : [];
+            const filteredOptions =
+              field.type === 'multiselect'
+                ? getFilteredSelectOptions(
+                    field.options,
+                    multiSelectSearchByField[field.key] ?? '',
+                    selectedValues,
+                  )
+                : field.options ?? [];
+
             return (
               <label key={field.key}>
                 {field.label}
+                {field.type === 'multiselect' ? (
+                  <input
+                    type="text"
+                    value={multiSelectSearchByField[field.key] ?? ''}
+                    placeholder={`Type to filter ${field.label.toLocaleLowerCase()}`}
+                    aria-label={`Filter ${field.label.toLocaleLowerCase()}`}
+                    onChange={(event) =>
+                      setMultiSelectSearchByField((current) => ({
+                        ...current,
+                        [field.key]: event.target.value,
+                      }))
+                    }
+                  />
+                ) : null}
                 <select
-                  value={value}
+                  value={field.type === 'multiselect' ? selectedValues : value}
                   multiple={field.type === 'multiselect'}
                   required={field.required}
                   onChange={(event) => {
@@ -926,11 +1147,16 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
                   }}
                 >
                   {field.type === 'select' ? <option value="">Select…</option> : null}
-                  {field.options?.map((option) => (
+                  {filteredOptions.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
                     </option>
                   ))}
+                  {field.type === 'multiselect' && filteredOptions.length === 0 ? (
+                    <option value="" disabled>
+                      No matches
+                    </option>
+                  ) : null}
                 </select>
               </label>
             );
@@ -944,10 +1170,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
                   onChange={(event) =>
                     setValues((current) => ({
                       ...current,
-                      [field.key]: event.target.value
-                        .split('\n')
-                        .map((item) => item.trim())
-                        .filter(Boolean),
+                      [field.key]: event.target.value.split('\n'),
                     }))
                   }
                 />
@@ -961,6 +1184,7 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
                 type={field.type}
                 value={typeof value === 'string' ? value : ''}
                 required={field.required}
+                onWheel={field.type === 'number' ? preventNumberInputWheelEdit : undefined}
                 onChange={(event) =>
                   setValues((current) => ({ ...current, [field.key]: event.target.value }))
                 }
@@ -1008,27 +1232,37 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
           <CatalogueToolbar
             search={search}
             selectedFormat={selectedFormat}
+            selectedCategory={selectedBookCategory}
+            selectedHistoricalPeriod={selectedBookHistoricalPeriod}
             formatOptions={formatOptions}
+            categoryOptions={bookCategoryOptions}
+            historicalPeriodOptions={bookHistoricalPeriodOptions}
             selectedSort={selectedSort}
             selectedSortDirection={selectedSortDirection}
             onlyOwned={onlyOwned}
+            onlyWishlist={onlyWishlist}
             includeFuzzy={includeFuzzy}
             onSearchChange={setSearch}
             onSelectedFormatChange={(formatName) => {
               setSelectedFormat(formatName);
-              setEditingId(null);
-              setActiveBookTab('Overview');
-              setIsBookEditorVisible(false);
-              booksScrollTopRef.current = null;
+              resetBooksSelectionState();
             }}
-            onSelectedSortChange={setSelectedSort}
+            onSelectedCategoryChange={(categoryName) => {
+              setSelectedBookCategory(categoryName);
+              resetBooksSelectionState();
+            }}
+            onSelectedHistoricalPeriodChange={(periodName) => {
+              setSelectedBookHistoricalPeriod(periodName);
+              resetBooksSelectionState();
+            }}
+            onSelectedSortChange={handleBookSortChange}
             onSelectedSortDirectionChange={setSelectedSortDirection}
             onOnlyOwnedChange={setOnlyOwned}
+            onOnlyWishlistChange={setOnlyWishlist}
             onIncludeFuzzyChange={setIncludeFuzzy}
             onSearchSubmit={() => {
               void loadRecords(search, includeFuzzy);
             }}
-            onNewBook={startCreate}
           />
           {isBookEditorVisible ? (
             <div className="book-editor-panel">{renderEntityForm()}</div>
@@ -1043,12 +1277,14 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
               activeTab={activeBookTab}
               onChangeTab={setActiveBookTab}
               onBackToBooks={backToBooks}
+              onSelectAuthor={navigateToAuthorDetail}
               onEditBook={() => {
                 if (!selectedRecord) {
                   return;
                 }
 
                 setValues(recordToFormValues(selectedRecord, fields));
+                setMultiSelectSearchByField({});
                 setIsBookEditorVisible(true);
               }}
               onReadingProgressSaved={() => {
@@ -1076,12 +1312,24 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
           ) : filteredBookRecords.length === 0 ? (
             <p>{selectedFormat ? `No books found for ${selectedFormat}.` : 'No books found.'}</p>
           ) : (
-            <BookGrid
-              records={filteredBookRecords}
-              authorLabelById={authorLabelById}
-              selectedBookId={editingId}
-              onSelectBook={startEdit}
-            />
+            <>
+              <div className="book-grid-showing-count">
+                <p>
+                  Showing {filteredBookRecords.length}{' '}
+                  {filteredBookRecords.length === 1 ? 'book' : 'books'}
+                </p>
+                <button type="button" onClick={startCreate}>
+                  New
+                </button>
+              </div>
+              <BookGrid
+                records={filteredBookRecords}
+                authorLabelById={authorLabelById}
+                selectedSort={selectedSort}
+                selectedBookId={editingId}
+                onSelectBook={startEdit}
+              />
+            </>
           )}
         </>
       ) : isAuthorsResource ? (
@@ -1097,21 +1345,19 @@ export const CataloguePage = ({ resource }: CataloguePageProps) => {
                 search={search}
                 selectedSort={selectedAuthorSort}
                 selectedSortDirection={selectedAuthorSortDirection}
-                selectedViewMode={selectedAuthorViewMode}
                 selectedNationality={selectedNationality}
                 selectedHistoricalPeriod={selectedHistoricalPeriod}
                 nationalityOptions={nationalityOptions}
                 historicalPeriodOptions={historicalPeriodOptions}
                 onSearchChange={setSearch}
-                onSelectedSortChange={setSelectedAuthorSort}
+                onSelectedSortChange={handleAuthorSortChange}
                 onSelectedSortDirectionChange={setSelectedAuthorSortDirection}
-                onSelectedViewModeChange={setSelectedAuthorViewMode}
                 onSelectedNationalityChange={setSelectedNationality}
                 onSelectedHistoricalPeriodChange={setSelectedHistoricalPeriod}
                 onSearchSubmit={() => {
                   void loadRecords(search);
                 }}
-                onManageAuthors={navigateToAuthorsManagement}
+                onNewAuthor={navigateToAuthorsManagement}
               />
 
               <article className="catalogue-list-panel">

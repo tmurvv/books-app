@@ -24,6 +24,21 @@ const escapeRegex = (value: string): string => {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 };
 
+const APOSTROPHE_CLASS = "['’ʼ`´]";
+
+const toSearchRegex = (search: string): string => {
+  const searchCharacters = Array.from(search.trim());
+  if (searchCharacters.length === 0) {
+    return '';
+  }
+
+  const escapedCharacters = searchCharacters.map((character) => {
+    return escapeRegex(character).replace(/['’ʼ`´]/g, APOSTROPHE_CLASS);
+  });
+
+  return escapedCharacters.join(`${APOSTROPHE_CLASS}?`);
+};
+
 const getTitle = (document: CatalogueDocument): string => {
   return typeof document.title === 'string' ? document.title : '';
 };
@@ -34,7 +49,7 @@ const compareBooksByTitle = (left: CatalogueDocument, right: CatalogueDocument):
 
 const findMatchingAuthorIds = async (search: string): Promise<string[]> => {
   const authorCollection = getDatabase().collection<CatalogueDocument>('authors');
-  const searchRegex = escapeRegex(search);
+  const searchRegex = toSearchRegex(search);
   const authorSearchFilter: Filter<CatalogueDocument> = {
     $or: [
       { firstName: { $regex: searchRegex, $options: 'i' } },
@@ -86,10 +101,11 @@ export const listCatalogueDocuments = async (
   includeFuzzy = false,
 ): Promise<CatalogueDocument[]> => {
   const collection = getDatabase().collection<CatalogueDocument>(resource);
+  const searchRegex = search ? toSearchRegex(search) : '';
   const filter: Filter<CatalogueDocument> = search
     ? {
         $or: searchableFields[resource].map((field) => ({
-          [field]: { $regex: escapeRegex(search), $options: 'i' },
+          [field]: { $regex: searchRegex, $options: 'i' },
         })),
       }
     : {};
@@ -101,7 +117,7 @@ export const listCatalogueDocuments = async (
           ? {
               $or: [
                 ...searchableFields.books.map((field) => ({
-                  [field]: { $regex: escapeRegex(search), $options: 'i' },
+                  [field]: { $regex: searchRegex, $options: 'i' },
                 })),
                 { authorIds: { $in: matchingAuthorIds } },
               ],

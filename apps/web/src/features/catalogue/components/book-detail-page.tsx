@@ -14,6 +14,7 @@ type BookDetailPageProps = {
   activeTab: BookDetailTab;
   onChangeTab: (tab: BookDetailTab) => void;
   onBackToBooks: () => void;
+  onSelectAuthor: (author: CatalogueRecord) => void;
   onEditBook: () => void;
   onDeleteBook: () => void | Promise<void>;
   onReadingProgressSaved?: () => void;
@@ -117,6 +118,7 @@ export const BookDetailPage = ({
   activeTab,
   onChangeTab,
   onBackToBooks,
+  onSelectAuthor,
   onEditBook,
   onDeleteBook,
   onReadingProgressSaved,
@@ -131,6 +133,7 @@ export const BookDetailPage = ({
   const primaryFormat = getStringValue(selectedBook, 'primaryFormat');
   const originYear = selectedBook.originYear;
   const originYearAdditionalContext = getStringValue(selectedBook, 'originYearAdditionalContext');
+  const normalizedPublisherName = publisherName.trim();
 
   const firstAuthor = authorRecords[0];
 
@@ -177,13 +180,30 @@ export const BookDetailPage = ({
             {subtitle ? <p className="book-detail-main__subtitle">{subtitle}</p> : null}
 
             <div className="book-detail-author">
-              <PlaceholderImage
-                src={authorImageUrl || null}
-                alt={authorNames[0] || 'Author'}
-                placeholderSrc="/images/author_placeholder.png"
-                className="book-detail-author__portrait"
-                loading="eager"
-              />
+              {firstAuthor ? (
+                <button
+                  type="button"
+                  className="book-detail-author__portrait-button"
+                  onClick={() => onSelectAuthor(firstAuthor)}
+                  aria-label={`View details for ${authorNames[0] || 'this author'}`}
+                >
+                  <PlaceholderImage
+                    src={authorImageUrl || null}
+                    alt={authorNames[0] || 'Author'}
+                    placeholderSrc="/images/author_placeholder.png"
+                    className="book-detail-author__portrait"
+                    loading="eager"
+                  />
+                </button>
+              ) : (
+                <PlaceholderImage
+                  src={authorImageUrl || null}
+                  alt={authorNames[0] || 'Author'}
+                  placeholderSrc="/images/author_placeholder.png"
+                  className="book-detail-author__portrait"
+                  loading="eager"
+                />
+              )}
 
               <div className="book-detail-author__text">
                 <p className="book-detail-main__author">
@@ -197,10 +217,12 @@ export const BookDetailPage = ({
             </div>
 
             <dl className="book-detail-main__meta">
-              <div>
-                <dt>Publisher</dt>
-                <dd>{publisherName || '—'}</dd>
-              </div>
+              {normalizedPublisherName ? (
+                <div>
+                  <dt>Publisher</dt>
+                  <dd>{normalizedPublisherName}</dd>
+                </div>
+              ) : null}
 
               <div>
                 <dt>Primary Format</dt>

@@ -164,6 +164,13 @@ export const formValuesToPayload = (
     const value = values[field.key];
     if (field.type === 'number') {
       payload[field.key] = typeof value === 'string' && value ? Number(value) : undefined;
+    } else if (field.type === 'list') {
+      payload[field.key] = Array.isArray(value)
+        ? value
+            .filter((item): item is string => typeof item === 'string')
+            .map((item) => item.trim())
+            .filter((item) => item.length > 0)
+        : [];
     } else if (field.type === 'checkbox') {
       payload[field.key] = typeof value === 'boolean' ? value : false;
     } else {

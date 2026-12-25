@@ -36,7 +36,7 @@ export const LibraryHome = ({ onNavigate }: LibraryHomeProps) => {
   return (
     <section className="library-home">
       <header className="library-home__hero">
-        <p className="library-home__eyebrow">My Literary Catalogue</p>
+        <p className="library-home__eyebrow">My Literary Collection</p>
         <h2>A Personal Library</h2>
         <p>A catalogue of the books I read, collect, and explore.</p>
       </header>

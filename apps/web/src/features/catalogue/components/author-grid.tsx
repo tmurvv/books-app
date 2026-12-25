@@ -16,6 +16,14 @@ const getStringField = (record: CatalogueRecord, key: string): string => {
   return typeof value === 'string' ? value : '';
 };
 
+const formatYearValue = (value: number): string => {
+  if (value < 0) {
+    return `${Math.abs(value)} BCE`;
+  }
+
+  return String(value);
+};
+
 const getYearField = (record: CatalogueRecord, key: 'birthYear' | 'deathYear'): string => {
   const value = record[key];
   if (typeof value !== 'number' || !Number.isInteger(value)) {
@@ -24,7 +32,25 @@ const getYearField = (record: CatalogueRecord, key: 'birthYear' | 'deathYear'): 
 
   const approximateKey = key === 'birthYear' ? 'birthYearIsApproximate' : 'deathYearIsApproximate';
   const isApproximate = record[approximateKey] === true;
-  return `${isApproximate ? '~' : ''}${value}`;
+  return `${isApproximate ? 'c.' : ''}${formatYearValue(value)}`;
+};
+
+const getLifespanLabel = (record: CatalogueRecord): string => {
+  const birthYear = getYearField(record, 'birthYear');
+  const deathYear = getYearField(record, 'deathYear');
+  if (birthYear && deathYear) {
+    return `${birthYear}-${deathYear}`;
+  }
+
+  if (birthYear) {
+    return `${birthYear}-?`;
+  }
+
+  if (deathYear) {
+    return `?-${deathYear}`;
+  }
+
+  return '—';
 };
 
 const isMissingImageMarker = (value: string): boolean => {
@@ -54,9 +80,7 @@ export const AuthorGrid = ({
     return (
       <div className="author-list">
         {records.map((record) => {
-          const birthYear = getYearField(record, 'birthYear');
-          const deathYear = getYearField(record, 'deathYear');
-          const years = birthYear || deathYear ? `${birthYear || '—'}–${deathYear || '—'}` : '—';
+          const years = getLifespanLabel(record);
           const imageUrl = getAuthorPortraitUrl(record);
           const isSelected = selectedAuthorId === record.id;
 
@@ -91,9 +115,7 @@ export const AuthorGrid = ({
   return (
     <div className="author-grid">
       {records.map((record) => {
-        const birthYear = getYearField(record, 'birthYear');
-        const deathYear = getYearField(record, 'deathYear');
-        const years = birthYear || deathYear ? `${birthYear || '—'}–${deathYear || '—'}` : '—';
+        const years = getLifespanLabel(record);
         const imageUrl = getAuthorPortraitUrl(record);
         const isSelected = selectedAuthorId === record.id;
 

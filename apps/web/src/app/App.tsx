@@ -41,9 +41,26 @@ const LEFT_RAIL_NAV_ITEMS: LeftRailNavItem[] = [
   { key: 'graphs', label: 'Graphs', resource: 'graphs', icon: BarChart3 },
 ];
 
+const getCataloguePageKey = (
+  section: CatalogueResource,
+  booksViewVersion: number,
+  authorsViewVersion: number,
+): string => {
+  if (section === 'books') {
+    return `books-${booksViewVersion}`;
+  }
+
+  if (section === 'authors') {
+    return `authors-${authorsViewVersion}`;
+  }
+
+  return section;
+};
+
 export const App = () => {
   const [section, setSection] = useState<AppSection>(getSectionFromPath);
   const [booksViewVersion, setBooksViewVersion] = useState(0);
+  const [authorsViewVersion, setAuthorsViewVersion] = useState(0);
 
   useEffect(() => {
     const handlePopState = () => setSection(getSectionFromPath());
@@ -54,10 +71,13 @@ export const App = () => {
   const navigate = (
     nextSection: AppSection,
     queryParams?: Record<string, string | undefined>,
-    options?: { resetBooksView?: boolean },
+    options?: { resetBooksView?: boolean; resetAuthorsView?: boolean },
   ) => {
     if (options?.resetBooksView && nextSection === 'books') {
       setBooksViewVersion((currentVersion) => currentVersion + 1);
+    }
+    if (options?.resetAuthorsView && nextSection === 'authors') {
+      setAuthorsViewVersion((currentVersion) => currentVersion + 1);
     }
 
     const path = nextSection ? `/${nextSection}` : '/';
@@ -96,6 +116,10 @@ export const App = () => {
                     navigate('books', undefined, { resetBooksView: true });
                     return;
                   }
+                  if (item.resource === 'authors') {
+                    navigate('authors', undefined, { resetAuthorsView: true });
+                    return;
+                  }
 
                   navigate(item.resource);
                 }}
@@ -108,7 +132,15 @@ export const App = () => {
 
       <div className="content-shell">
         <header className="bookshelf-banner" aria-hidden="true">
-          <img src="/images/bookshelf_banner.png" alt="" />
+          <img className="bookshelf-banner__image" src="/images/bookshelf_banner.png" alt="" />
+          {section === 'graphs' ? (
+            <img
+              className="bookshelf-banner__sconce"
+              src="/images/Golden%20Library%20Sconce%20with%20Ivy%20Vines.png"
+              alt=""
+              aria-hidden="true"
+            />
+          ) : null}
         </header>
 
         <main className="parchment-canvas">
@@ -116,7 +148,7 @@ export const App = () => {
           <div className="parchment-canvas__content">
             {isCatalogueResourceSection(section) ? (
               <CataloguePage
-                key={section === 'books' ? `books-${booksViewVersion}` : section}
+                key={getCataloguePageKey(section, booksViewVersion, authorsViewVersion)}
                 resource={section}
               />
             ) : section === 'graphs' ? (

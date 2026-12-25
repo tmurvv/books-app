@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type WheelEvent } from 'react';
 import { BookOpen } from 'lucide-react';
 import type { CatalogueRecord } from '../../../services/catalogue-api';
 import { getUserEngagement, updateUserEngagement } from '../../../services/catalogue-api';
@@ -49,6 +49,10 @@ const toPositiveIntegerString = (value: unknown): string => {
   }
 
   return String(value);
+};
+
+const preventNumberInputWheelEdit = (event: WheelEvent<HTMLInputElement>) => {
+  event.currentTarget.blur();
 };
 
 export const ReadingPanel = ({ selectedBook, onSaved }: ReadingPanelProps) => {
@@ -292,6 +296,7 @@ export const ReadingPanel = ({ selectedBook, onSaved }: ReadingPanelProps) => {
                 min="0"
                 max={totalPages || undefined}
                 value={pagesRead}
+                onWheel={preventNumberInputWheelEdit}
                 onChange={(event) => handlePagesReadChange(event.target.value)}
                 placeholder="0"
               />
@@ -304,6 +309,7 @@ export const ReadingPanel = ({ selectedBook, onSaved }: ReadingPanelProps) => {
               type="number"
               min="1"
               value={totalPages}
+              onWheel={preventNumberInputWheelEdit}
               onChange={(event) => handleTotalPagesChange(event.target.value)}
               placeholder="—"
             />
